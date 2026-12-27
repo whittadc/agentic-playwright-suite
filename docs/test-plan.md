@@ -37,8 +37,8 @@ live site.
 
 | ID | Type | Case | Expected result | Status |
 |----|------|------|-----------------|--------|
-| SESSION-01 | happy | Log out from the menu | The login page shows, and opening the Products page again is refused | planned |
-| SESSION-02 | negative | Open the Products page without logging in | The login page shows the "You can only access '/inventory.html' when you are logged in." error | planned |
+| SESSION-01 | happy | Log out from the menu | The login page shows, and opening the Products page again is refused | pass |
+| SESSION-02 | negative | Open the Products page without logging in | The login page shows the "You can only access '/inventory.html' when you are logged in." error | pass |
 
 ## Notes
 - saucedemo keeps login and cart state in the browser, so each test starts clean
