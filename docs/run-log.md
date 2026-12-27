@@ -46,8 +46,10 @@ Every validator verdict and every manual intervention, newest last.
 | Flaky tests | None seen: every repeat run passed, locally and in CI |
 | CI on GitHub | 3 of 3 runs green (runs 8-10) |
 | Manual interventions | Human approvals at M0 and M1, the site-move decision, and the agent-loading workaround |
+| 2026-12-27 | Phase 2 | - | Human review | Approved pushing phase 2. |
+| 2026-12-27 | Phase 2 | all | CI | Pushed 6 commits. Run 12 (push): `smoke` job 3 passed in 30 s, then `full` job 17 passed in 40 s, on GitHub-hosted runners. |
 
-### Summary (phase 2, local, awaiting human review)
+### Summary (phase 2)
 
 | Measure | Result |
 |---------|--------|
@@ -56,7 +58,7 @@ Every validator verdict and every manual intervention, newest last.
 | Rejections | 0; one hardening asked for by the orchestrator after the DEFECT validator's note |
 | Flaky tests | None. One collision between two validators running at once, rerun clean |
 | Full suite | 17/17 locally |
-| CI | Not run yet: nothing pushed until the human has reviewed phase 2 |
+| CI | Run 12 on push: smoke job 3/3, then full job 17/17, both green |
 
 ## Phase 1 on automationexercise.com (retired)
 
