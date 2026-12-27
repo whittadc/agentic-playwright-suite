@@ -51,16 +51,19 @@ Every validator verdict and every manual intervention, newest last.
 | 2026-12-27 | API | - | Human decision | Asked to probe restful-booker from GitHub's runners, then plan and build API cases. |
 | 2026-12-27 | API | - | Probe | Throwaway orphan branch `probe-api`, 6 GitHub runners x 2 rounds: restful-booker ping, auth, list and create all OK 12/12; Practice Software Testing API (fallback) 12/12. Booking ids rose by hundreds in a minute, so the data is shared and busy: tests create and delete their own bookings. |
 | 2026-12-27 | API | API-01..06 | Orchestration | Added an `api` Playwright project (no browser, restful-booker base URL) and the API ping to `scripts/check-site.mjs`. Planned 6 cases. |
+| 2026-12-27 | API | API-01..06 | script-writer | Confirmed the live API first; wrote `fixtures/api.ts` (public demo admin, a token fixture, a booking fixture that creates a uniquely named booking and deletes it afterwards, reporting failed cleanup) and `tests/api/booking.spec.ts`. Asserts the API's real behaviour: wrong-password auth answers 200 with "Bad credentials", create answers 200, delete answers 201. 12/12 with `--repeat-each=2`. |
+| 2026-12-27 | API | API-01..06 | validator | **PASS** on first review. 18/18 with `--repeat-each=3 --retries=0`; whole suite 23/23. Checked the API's answers with curl; every break per case failed its intended assertion; 12 bookings in a repeat run had 12 unique names and were all gone afterwards; a failed cleanup fails the test. Minor note: the create status is checked as "ok", not pinned to 200 (the plan asks only for id and data, which are exact). |
+| 2026-12-27 | API | - | Human decision | Asked to delete the probe branch and, once the API tests were validated, to push without waiting for review. Remote branch `probe-api` deleted; its Actions run is left in place (deleting runs is permanent and was not asked). |
 
 ### Summary (phase 2)
 
 | Measure | Result |
 |---------|--------|
-| Cases added / passed / blocked | 7 / 7 / 0 (DEFECT-01/02 pass as expected failures) |
-| First-pass approval | 4 of 4 groups (negatives, sorting, defects; smoke tags reviewed by the orchestrator) |
+| Cases added / passed / blocked | 13 / 13 / 0 (7 UI, 6 API; DEFECT-01/02 pass as expected failures) |
+| First-pass approval | 5 of 5 groups (negatives, sorting, defects, API; smoke tags reviewed by the orchestrator) |
 | Rejections | 0; one hardening asked for by the orchestrator after the DEFECT validator's note |
 | Flaky tests | None. One collision between two validators running at once, rerun clean |
-| Full suite | 17/17 locally |
+| Full suite | 23/23 locally (17 UI, 6 API) |
 | CI | Run 12 on push: smoke job 3/3, then full job 17/17, both green |
 
 ## Phase 1 on automationexercise.com (retired)

@@ -1,8 +1,9 @@
 # Agentic Playwright portfolio project
 
 An end-to-end test suite for the demo shop [Swag Labs](https://www.saucedemo.com),
+plus API tests for the practice API [restful-booker](https://restful-booker.herokuapp.com),
 written in **Playwright with TypeScript**. It is a small proof of concept:
-17 test cases across six areas, page objects, a shared logged-in fixture, a
+23 test cases (17 UI, 6 API), page objects, a shared logged-in fixture, a
 smoke set, tests that document two known bugs, and a two-stage CI workflow on
 GitHub Actions.
 
@@ -66,10 +67,19 @@ The first version, its results and the probe are kept in git history and in
 | Checkout | CHECKOUT-01 complete an order · CHECKOUT-02 first name required · CHECKOUT-03 postal code required · CHECKOUT-04 last name required |
 | Session | SESSION-01 logout returns to login and blocks the shop · SESSION-02 the shop refuses a visitor who is not logged in |
 | Sorting | SORT-01 price low to high · SORT-02 name Z to A (each first checks the default order differs) |
+| API (restful-booker) | API-01 sign-in returns a token · API-02 wrong password is refused · API-03 create a booking and read it back · API-04 update it with a token · API-05 update without a token is refused, booking unchanged · API-06 delete it, then it is gone (404) |
 | Known defects | DEFECT-01 `problem_user` sees one placeholder image for every product · DEFECT-02 `error_user` cannot finish a checkout |
 
 **Smoke set:** LOGIN-01, CART-01 and CHECKOUT-01 are tagged `@smoke`. In CI a
 fast smoke job runs them first, and the full suite runs only if they pass.
+
+**API tests:** they use Playwright's `request` fixture in a separate `api`
+project that starts no browser. restful-booker's data is shared by everyone, so
+each test creates its own uniquely named booking and a fixture deletes it
+afterwards (a failed cleanup fails the test). The tests assert what the API
+really does, quirks included: a wrong password answers 200 with
+"Bad credentials" rather than 401, and a delete answers 201. Before adding it,
+a throwaway probe from 6 GitHub runners reached it 12 times out of 12.
 
 **Known defects:** Swag Labs ships deliberately faulty users. These two tests
 assert the *correct* behaviour and are marked with Playwright's `test.fail()`,
@@ -85,11 +95,12 @@ Full cases, expected results and status are in [docs/test-plan.md](docs/test-pla
 
 ```
 pages/      page objects: login, inventory, cart, checkout, menu
-tests/      one spec per feature
+tests/      one spec per feature; tests/api/ for the API tests
 fixtures/   users.ts: the site's public demo users
             logged-in.ts: a page already logged in as the standard user
             (users.ts also holds the faulty problem_user and error_user)
-scripts/    check-site.mjs: CI checks the site is reachable before testing
+            api.ts: API demo admin, a token, and a self-cleaning booking
+scripts/    check-site.mjs: CI checks both sites are reachable before testing
 docs/       test-plan.md and run-log.md
 .github/workflows/playwright.yml   smoke job, then the full suite; on every push,
                                    pull request, and on demand
@@ -110,6 +121,7 @@ npm test                 # run the suite
 npm run test:smoke       # just the @smoke set
 npm run test:headed      # watch it in a browser
 npx playwright test tests/login.spec.ts   # one feature
+npx playwright test --project=api         # just the API tests
 ```
 
 ## Results
@@ -118,12 +130,12 @@ From [docs/run-log.md](docs/run-log.md), for the Swag Labs suite:
 
 | Measure | Result |
 |---------|--------|
-| Cases planned | 17 (10 in phase 1, 7 in phase 2) |
-| Cases passed | 17 (including 2 known-defect tests that pass while the bug exists) |
+| Cases planned | 23 (10 in phase 1; 7 UI and 6 API in phase 2) |
+| Cases passed | 23 (including 2 known-defect tests that pass while the bug exists) |
 | Cases blocked | 0 |
-| First-pass approval | 8 of 8 features, 17 of 17 cases |
+| First-pass approval | 9 of 9 features, 23 of 23 cases |
 | Rejections | 0 |
-| Full suite | 17/17 in about 8 s locally |
+| Full suite | 23/23 in about 10 s locally |
 | CI on GitHub Actions | All runs green since the move (runs 8-12). Phase 2 run 12: smoke 3/3 in 30 s, then full 17/17 in 40 s |
 
 **Validator notes:** in SESSION-01, flipping one "login button is visible"
@@ -147,8 +159,7 @@ under load, and two locator choices). See the retired section of the run log.
 
 ## Phase 2 and what could come next
 
-Phase 2 added the negative cases, sorting, the known-defect tests and the smoke
-job above, using the same writer and validator loop. Still to come:
+Phase 2 added the negative cases, sorting, the known-defect tests, the API
+tests and the smoke job above, using the same writer and validator loop. Still to come:
 
-- API tests against a separate practice API, since Swag Labs has none
 - Cross-browser runs (Firefox, WebKit) and richer reporting

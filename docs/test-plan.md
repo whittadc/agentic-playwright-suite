@@ -72,12 +72,12 @@ status code and body on the live API first.
 
 | ID | Type | Case | Expected result | Status |
 |----|------|------|-----------------|--------|
-| API-01 | happy | POST /auth with the demo admin user | 200 with a non-empty token | planned |
-| API-02 | negative | POST /auth with a wrong password | No token; body gives the reason "Bad credentials" | planned |
-| API-03 | happy | Create a booking, then GET it by id | Create returns an id and the same data; GET returns that data | planned |
-| API-04 | happy | Update a booking with PUT and a valid token | 200 and the new data; a later GET shows it | planned |
-| API-05 | negative | Update a booking with no token | 403 Forbidden; the booking is unchanged | planned |
-| API-06 | happy | Delete a booking with a valid token | Delete succeeds; a later GET returns 404 | planned |
+| API-01 | happy | POST /auth with the demo admin user | 200 with a non-empty token | pass |
+| API-02 | negative | POST /auth with a wrong password | No token; body gives the reason "Bad credentials" | pass |
+| API-03 | happy | Create a booking, then GET it by id | Create returns an id and the same data; GET returns that data | pass |
+| API-04 | happy | Update a booking with PUT and a valid token | 200 and the new data; a later GET shows it | pass |
+| API-05 | negative | Update a booking with no token | 403 Forbidden; the booking is unchanged | pass |
+| API-06 | happy | Delete a booking with a valid token | Delete succeeds; a later GET returns 404 | pass |
 
 ## Smoke set (phase 2)
 
