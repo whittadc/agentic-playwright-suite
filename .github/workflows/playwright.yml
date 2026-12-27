@@ -14,17 +14,16 @@ jobs:
         with:
           node-version: lts/*
           cache: npm
-      # The demo site sits behind Cloudflare, which can show a bot check to
-      # cloud runners instead of the site. Fail fast with a clear message
-      # rather than letting every test time out.
+      # The demo site sits behind Cloudflare and answers GitHub-hosted runners
+      # with 403 Forbidden. Fail fast with a clear message rather than letting
+      # every test time out.
       - name: Check the site is reachable from this runner
         run: |
           for path in / /api/productsList; do
-            headers=$(curl -s -o /dev/null -D - "https://automationexercise.com$path")
-            status=$(echo "$headers" | head -1)
-            echo "$path -> $status"
-            if echo "$headers" | grep -qi '^cf-mitigated: challenge'; then
-              echo "::error::automationexercise.com served a Cloudflare bot check to this runner ($path). The tests cannot reach the site from here."
+            status=$(curl -s -o /dev/null -w '%{http_code}' "https://automationexercise.com$path")
+            echo "$path -> HTTP $status"
+            if [ "$status" != "200" ]; then
+              echo "::error::automationexercise.com answered HTTP $status for $path from this runner. The site blocks this network, so the tests cannot run here."
               exit 1
             fi
           done

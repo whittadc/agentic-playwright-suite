@@ -25,6 +25,7 @@ Every validator verdict and every manual intervention, newest last.
 | 2026-12-26 | 2-4 | all | Full suite | `npx playwright test --retries=0`: 9/9 passed in 11.1 s. |
 | 2026-12-26 | 5 README | - | Human | Asked for the README, a code review and a GitHub push. Orchestrator review found no issues; removed the unused `.gitkeep` files. |
 | 2026-12-26 | CI | all | First CI run | Pushed to GitHub. All 9 tests failed on the GitHub runner after ~9 min: pages loaded but no elements appeared, and the account API returned HTML instead of JSON. Locally the suite passes 9/9. The site is behind Cloudflare; suspected bot check for cloud runners. Added a fail-fast reachability check to the workflow to confirm. |
+| 2026-12-26 | CI | all | Second CI run | Confirmed: the site answers GitHub-hosted runners with HTTP 403 for both pages and the API (200 locally). The first check only looked for a Cloudflare challenge header, so it missed this; it now fails on any non-200. The tests themselves are unchanged. |
 
 ## Summary (phase 1)
 
