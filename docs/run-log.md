@@ -54,6 +54,7 @@ Every validator verdict and every manual intervention, newest last.
 | 2026-12-27 | API | API-01..06 | script-writer | Confirmed the live API first; wrote `fixtures/api.ts` (public demo admin, a token fixture, a booking fixture that creates a uniquely named booking and deletes it afterwards, reporting failed cleanup) and `tests/api/booking.spec.ts`. Asserts the API's real behaviour: wrong-password auth answers 200 with "Bad credentials", create answers 200, delete answers 201. 12/12 with `--repeat-each=2`. |
 | 2026-12-27 | API | API-01..06 | validator | **PASS** on first review. 18/18 with `--repeat-each=3 --retries=0`; whole suite 23/23. Checked the API's answers with curl; every break per case failed its intended assertion; 12 bookings in a repeat run had 12 unique names and were all gone afterwards; a failed cleanup fails the test. Minor note: the create status is checked as "ok", not pinned to 200 (the plan asks only for id and data, which are exact). |
 | 2026-12-27 | API | - | Human decision | Asked to delete the probe branch and, once the API tests were validated, to push without waiting for review. Remote branch `probe-api` deleted; its Actions run is left in place (deleting runs is permanent and was not asked). |
+| 2026-12-27 | API | all | CI | Pushed. Run 14: site check HTTP 200 (Swag Labs) and 201 (restful-booker ping); `smoke` 3/3; `full` 23/23 in 16 s, including the 6 API tests, on GitHub-hosted runners. |
 
 ### Summary (phase 2)
 
@@ -64,7 +65,7 @@ Every validator verdict and every manual intervention, newest last.
 | Rejections | 0; one hardening asked for by the orchestrator after the DEFECT validator's note |
 | Flaky tests | None. One collision between two validators running at once, rerun clean |
 | Full suite | 23/23 locally (17 UI, 6 API) |
-| CI | Run 12 on push: smoke job 3/3, then full job 17/17, both green |
+| CI | Run 12: smoke 3/3, full 17/17. Run 14 (with API): smoke 3/3, full 23/23. All green |
 
 ## Phase 1 on automationexercise.com (retired)
 

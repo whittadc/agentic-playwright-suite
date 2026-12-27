@@ -136,7 +136,7 @@ From [docs/run-log.md](docs/run-log.md), for the Swag Labs suite:
 | First-pass approval | 9 of 9 features, 23 of 23 cases |
 | Rejections | 0 |
 | Full suite | 23/23 in about 10 s locally |
-| CI on GitHub Actions | All runs green since the move (runs 8-12). Phase 2 run 12: smoke 3/3 in 30 s, then full 17/17 in 40 s |
+| CI on GitHub Actions | Every run green since the move (runs 8-14). Latest, run 14: site check reached both sites, smoke 3/3, then full 23/23 (UI and API) |
 
 **Validator notes:** in SESSION-01, flipping one "login button is visible"
 check to "hidden" sometimes still passed, because the URL changes a moment
