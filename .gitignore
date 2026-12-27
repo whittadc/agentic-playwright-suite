@@ -13,3 +13,8 @@ node_modules/
 .DS_Store
 .vscode/
 .claude/settings.local.json
+
+# Saved login sessions from the setup project
+.auth/
+# Merged CI reports
+blob-report/

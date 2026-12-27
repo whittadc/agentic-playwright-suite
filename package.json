@@ -1,20 +1,23 @@
 {
   "name": "playwright-portfolio",
   "version": "1.0.0",
-  "description": "AI-built Playwright test suite for saucedemo.com",
+  "description": "Agent-built Playwright suite: UI (Swag Labs), API (restful-booker), cross-browser",
   "scripts": {
     "test": "playwright test",
     "test:headed": "playwright test --headed",
     "test:smoke": "playwright test --grep @smoke",
-    "report": "playwright show-report"
+    "report": "playwright show-report",
+    "typecheck": "tsc --noEmit"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.66.1",
-    "@types/node": "^26.6.12"
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2"
   },
   "private": true
 }
