@@ -47,6 +47,17 @@ Every validator verdict and every manual intervention, newest last.
 | CI on GitHub | 3 of 3 runs green (runs 8-10) |
 | Manual interventions | Human approvals at M0 and M1, the site-move decision, and the agent-loading workaround |
 
+### Summary (phase 2, local, awaiting human review)
+
+| Measure | Result |
+|---------|--------|
+| Cases added / passed / blocked | 7 / 7 / 0 (DEFECT-01/02 pass as expected failures) |
+| First-pass approval | 4 of 4 groups (negatives, sorting, defects; smoke tags reviewed by the orchestrator) |
+| Rejections | 0; one hardening asked for by the orchestrator after the DEFECT validator's note |
+| Flaky tests | None. One collision between two validators running at once, rerun clean |
+| Full suite | 17/17 locally |
+| CI | Not run yet: nothing pushed until the human has reviewed phase 2 |
+
 ## Phase 1 on automationexercise.com (retired)
 
 | Date | Stage | Case IDs | Event | Verdict / detail |
