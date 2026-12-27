@@ -30,9 +30,20 @@ export class CheckoutPage {
 
   // Fields left out of `details` stay empty.
   async fillDetails(details: { firstName?: string; lastName?: string; postalCode?: string }) {
-    await this.firstNameInput.fill(details.firstName ?? '');
-    await this.lastNameInput.fill(details.lastName ?? '');
-    await this.postalCodeInput.fill(details.postalCode ?? '');
+    await this.fillField(this.firstNameInput, details.firstName ?? '');
+    await this.fillField(this.lastNameInput, details.lastName ?? '');
+    await this.fillField(this.postalCodeInput, details.postalCode ?? '');
     await this.continueButton.click();
+  }
+
+  // Just after the form appears, the site's side menu blurs whatever has focus. If that
+  // happens while Playwright is filling a field, the text is dropped without an error
+  // (seen on WebKit). It happens only once per visit, so one re-fill is enough.
+  // This does not assert the value: error_user's Last Name field rejects typing (a site bug).
+  private async fillField(field: Locator, value: string) {
+    await field.fill(value);
+    if ((await field.inputValue()) !== value) {
+      await field.fill(value);
+    }
   }
 }
