@@ -9,9 +9,9 @@ Status: `planned`, `pass` or `blocked` (with the reason).
 
 | ID | Type | Case | Expected result | Status |
 |----|------|------|-----------------|--------|
-| LOGIN-01 | happy | Log in with a valid email and password (user created by fixture) | "Logged in as <name>" shows in the header | planned |
-| LOGIN-02 | negative | Log in with a registered email and a wrong password | "Your email or password is incorrect!" shows; user stays logged out | planned |
-| LOGIN-03 | negative | Log in with an email that is not registered | "Your email or password is incorrect!" shows; user stays logged out | planned |
+| LOGIN-01 | happy | Log in with a valid email and password (user created by fixture) | "Logged in as <name>" shows in the header | pass |
+| LOGIN-02 | negative | Log in with a registered email and a wrong password | "Your email or password is incorrect!" shows; user stays logged out | pass |
+| LOGIN-03 | negative | Log in with an email that is not registered | "Your email or password is incorrect!" shows; user stays logged out | pass |
 
 ## Signup
 
