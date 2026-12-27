@@ -9,6 +9,10 @@ Every validator verdict and every manual intervention, newest last.
 | 2026-12-26 | Probe | - | Site probe | Throwaway workflow on 6 GitHub-hosted runners, each loading every candidate twice in Chromium: saucedemo 12/12, demoqa 12/12, automationintesting.online 12/12, practicesoftwaretesting.com UI 0/12 (Cloudflare challenge), automationexercise 8/12. Probe run and branch deleted afterwards. |
 | 2026-12-26 | Probe | - | Human decision | Move the suite to saucedemo.com. Features: Login, Cart, Checkout, Session (Checkout and Session replace Signup and Search, which saucedemo lacks). |
 | 2026-12-26 | M0 Setup | - | Setup | Updated CLAUDE.md, agent rules (getByTestId on `data-test`, no account cleanup), config (baseURL, `testIdAttribute`), site check and test plan (10 cases). Removed the old site's specs, pages and fixtures. Awaiting human review. |
+| 2026-12-26 | M0 Setup | - | Human review | Approved M0; asked to run the Login pilot. |
+| 2026-12-26 | M1 Login | - | Workaround | Project agents still did not load in this session. Ran general-purpose agents on Sonnet with each agent's current instructions copied verbatim. |
+| 2026-12-26 | M1 Login | LOGIN-01..03 | script-writer | Wrote `fixtures/users.ts` (public demo users and password), `pages/login-page.ts`, `tests/login.spec.ts`. Both planned error messages match the live site. 3/3 passed in 1.5 s. |
+| 2026-12-26 | M1 Login | LOGIN-01..03 | validator | **PASS** on first review. `--repeat-each=3 --retries=0`: 9/9. All 9 assertions failed when broken one at a time; file restored byte-identical. Locators: getByRole and getByTestId only. |
 
 ## Phase 1 on automationexercise.com (retired)
 

@@ -14,9 +14,9 @@ live site.
 
 | ID | Type | Case | Expected result | Status |
 |----|------|------|-----------------|--------|
-| LOGIN-01 | happy | Log in as `standard_user` | The Products page opens with the product list | planned |
-| LOGIN-02 | negative | Log in as `standard_user` with a wrong password | "Username and password do not match any user in this service" shows; user stays on the login page | planned |
-| LOGIN-03 | negative | Log in as `locked_out_user` | "Sorry, this user has been locked out." shows; user stays on the login page | planned |
+| LOGIN-01 | happy | Log in as `standard_user` | The Products page opens with the product list | pass |
+| LOGIN-02 | negative | Log in as `standard_user` with a wrong password | "Username and password do not match any user in this service" shows; user stays on the login page | pass |
+| LOGIN-03 | negative | Log in as `locked_out_user` | "Sorry, this user has been locked out." shows; user stays on the login page | pass |
 
 ## Cart
 
