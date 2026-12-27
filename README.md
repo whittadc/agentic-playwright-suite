@@ -84,7 +84,7 @@ From [docs/run-log.md](docs/run-log.md):
 | Cases blocked | 0 |
 | First-pass approval | 2 of 4 features (Login, Cart), or 5 of 9 cases |
 | Rejections | 2 (Signup and Search, one each, both fixed on the second try) |
-| Full suite | 9/9 passed in about 11 s, no retries |
+| Full suite | 9/9 passed in about 11 s locally and 17 s in GitHub Actions, no retries |
 
 **Why the two rejections happened**
 - **Signup:** SIGNUP-01 failed 2 times in 18 repeat runs, both caused by the demo site under load. One run got a "queue full" page. In the other, the delete API returned HTML instead of JSON, which broke cleanup. The fixtures now retry until the API sends JSON, name the email if cleanup fails, and require a confirmed delete. A heading locator also moved from `getByText` to `getByRole`.
@@ -93,6 +93,10 @@ From [docs/run-log.md](docs/run-log.md):
 **Flaky tests:** SIGNUP-01, as above, caused by the site rather than the test.
 The API calls now retry. A "queue full" page during a browser step can still
 cause a rare failure.
+
+**CI:** the site sometimes answers GitHub-hosted runners with HTTP 403. The
+workflow checks this first and stops in seconds with a clear message, instead
+of letting every test time out. When the site lets the runner in, all 9 pass.
 
 **Findings about the site**
 - Searching "dress" also lists products whose names do not contain the word, probably because search matches categories.
