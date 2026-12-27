@@ -1,0 +1,57 @@
+name: New test case
+description: A manual test that should become an automated one.
+title: "[test case] "
+labels: ["test-case"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Describe the test as you ran it by hand. The agents turn it into a
+        test-plan row, then an automated test, using docs/adding-tests.md.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options: [Login, Cart, Checkout, Session, Sorting, API, Accessibility, Other]
+    validations:
+      required: true
+  - type: dropdown
+    id: type
+    attributes:
+      label: Type
+      options: [happy, negative, edge, data-driven, resilience, accessibility, contract]
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps
+      description: Numbered steps, as you performed them.
+      placeholder: |
+        1. Log in as standard_user
+        2. ...
+    validations:
+      required: true
+  - type: textarea
+    id: data
+    attributes:
+      label: Test data
+      description: Users, inputs or products used. Public demo values only; never real secrets.
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+      description: What should happen. Be specific enough to assert (exact message, URL, count, total).
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened when you ran it
+      description: If it did not match the expected result, this may be a bug; say so.
+  - type: dropdown
+    id: browsers
+    attributes:
+      label: Browsers checked by hand
+      multiple: true
+      options: [Chrome, Firefox, Safari, Mobile]
