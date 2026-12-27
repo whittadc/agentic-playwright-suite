@@ -59,7 +59,7 @@ summarises the retired version.
 - scripts/check-site.mjs: CI checks the site is reachable before the tests
 - .github/workflows/playwright.yml: runs the suite on each push and pull request,
   on GitHub-hosted runners, and on demand from the Actions tab
-- README.md
+- README.md, LICENSE (MIT)
 
 ## Adding or changing a case
 New cases come from manual testing through the "New test case" issue template;

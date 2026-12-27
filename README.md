@@ -1,7 +1,7 @@
 # Agentic Playwright test suite
 
-[![Playwright tests](https://github.com/whittadc/Agentic-Playwright-Resume-Project/actions/workflows/playwright.yml/badge.svg)](https://github.com/whittadc/Agentic-Playwright-Resume-Project/actions/workflows/playwright.yml)
-**[Latest test report](https://whittadc.github.io/Agentic-Playwright-Resume-Project/)**: every result from the last run on main, with traces, browsable without installing anything.
+[![Playwright tests](https://github.com/whittadc/agentic-playwright-suite/actions/workflows/playwright.yml/badge.svg)](https://github.com/whittadc/agentic-playwright-suite/actions/workflows/playwright.yml)
+**[Latest test report](https://whittadc.github.io/agentic-playwright-suite/)**: every result from the last run on main, with traces, browsable without installing anything.
 
 An end-to-end test suite built, checked and maintained by an **AI agent
 workflow**, written in **Playwright with TypeScript**. It tests the demo shop
@@ -95,7 +95,7 @@ gives it an ID and a test-plan row; script-writer and validator automate and
 check it; the commit closes the issue. The full path is in
 [docs/adding-tests.md](docs/adding-tests.md).
 
-**Worked example.** [Issue #1](https://github.com/whittadc/Agentic-Playwright-Resume-Project/issues/1)
+**Worked example.** [Issue #1](https://github.com/whittadc/agentic-playwright-suite/issues/1)
 was filed with the template as a manual tester would: add three products,
 remove one on the Products page, check the badge and the cart. It became
 CART-03; script-writer added a `removeFromCart` action and the test;
@@ -212,3 +212,7 @@ no measurable speed-up on this site, whose login takes under a second.
 - Visual comparison tests (screenshots per browser)
 - Run the healer automatically on a failed CI run and open a pull request
 - Performance budgets for page load
+
+## Licence
+
+MIT, see [LICENSE](LICENSE).
