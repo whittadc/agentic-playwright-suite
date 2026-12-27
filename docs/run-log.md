@@ -19,3 +19,5 @@ Every validator verdict and every manual intervention, newest last.
 | 2026-12-26 | 3 Search | SEARCH-01, SEARCH-02 | validator | **REJECT** (1 of 2). Search input used getByPlaceholder; getByRole('textbox', { name: 'Search Product' }) finds the same element. |
 | 2026-12-26 | 3 Search | SEARCH-01..02 | script-writer | Switched the search input to getByRole. 2/2 passed. |
 | 2026-12-26 | 3 Search | SEARCH-01..02 | validator | **PASS** (second review). 6/6 with `--repeat-each=3 --retries=0`; each case failed when broken. CSS kept for the icon-only search button and product names (no role or data-qa). |
+| 2026-12-26 | 4 Cart | CART-01..02 | script-writer | Wrote `pages/cart-page.ts`, `tests/cart.spec.ts` (guest cart, no account). 2/2 passed. |
+| 2026-12-26 | 4 Cart | CART-01..02 | validator | **PASS** on first review. 6/6 with `--repeat-each=3 --retries=0`; each case failed when broken, except changing CART-02's count 0 to 1, which passed because the row was still there just after the click (removing the delete step does fail it). CSS kept for cart rows and the remove icon (no role, name or data-qa). |

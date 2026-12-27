@@ -31,8 +31,8 @@ Status: `planned`, `pass` or `blocked` (with the reason).
 
 | ID | Type | Case | Expected result | Status |
 |----|------|------|-----------------|--------|
-| CART-01 | happy | Add a product to the cart and open the cart | The product shows in the cart with its name, price and quantity 1 | planned |
-| CART-02 | negative | Remove the only product from the cart | The product row is gone and "Cart is empty!" shows | planned |
+| CART-01 | happy | Add a product to the cart and open the cart | The product shows in the cart with its name, price and quantity 1 | pass |
+| CART-02 | negative | Remove the only product from the cart | The product row is gone and "Cart is empty!" shows | pass |
 
 ## Notes
 - Test data is made up; emails are unique per run (timestamp).
