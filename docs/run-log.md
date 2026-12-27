@@ -59,6 +59,8 @@ Every validator verdict and every manual intervention, newest last.
 | 2026-12-27 | Phase 3 | - | Orchestration | Added TypeScript (tsc check, passes on existing code), @axe-core/playwright, and Firefox, WebKit and Pixel 7 projects; the existing 17 UI tests passed 51/51 on the three new browsers at once. Tried Playwright's `init-agents --loop claude` in a scratch copy: its stock healer may change expected values and mark tests `test.fixme()`, which this project forbids, so `.claude/agents/healer.md` keeps its workflow with locator-only guardrails. |
 | 2026-12-27 | Phase 3 API | API-07/08 | script-writer | Added a response-contract test (exact fields and types) and a search test. 8/8 API passed. |
 | 2026-12-27 | Phase 3 API | API-07/08 | validator | **PASS** on first review. 24/24 with `--repeat-each=3`; each wrong type, unexpected field, missing field, date format, wrong name and extra id failed. Note: the date check tests the format only. |
+| 2026-12-27 | Phase 3 session | - | script-writer | `tests/auth.setup.ts` logs in once and saves the session; `fixtures/logged-in.ts` starts from it and fails clearly if it is stale. UI suite 69/69 on 4 browsers, twice. No measurable speed-up (this site's login takes under a second); kept as standard practice. The saved cookie lasts 10 minutes, far longer than a run. |
+| 2026-12-27 | Phase 3 session | - | Orchestrator | Reviewed: infrastructure only, no test case changed; the writer showed a stale session fails with a clear message. No validator break checks needed. |
 
 ### Summary (phase 2)
 
