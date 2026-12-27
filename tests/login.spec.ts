@@ -11,7 +11,7 @@ test.describe('Login', () => {
     await loginPage.goto();
   });
 
-  test('LOGIN-01: standard user reaches the Products page', async ({ page }) => {
+  test('LOGIN-01: standard user reaches the Products page', { tag: '@smoke' }, async ({ page }) => {
     await loginPage.login(users.standard, demoPassword);
 
     await expect(page).toHaveURL('/inventory.html');

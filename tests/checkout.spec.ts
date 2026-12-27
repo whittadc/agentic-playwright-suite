@@ -21,7 +21,7 @@ test.beforeEach(async ({ page }) => {
   await new CartPage(page).checkoutButton.click();
 });
 
-test('CHECKOUT-01: complete an order', async ({ page }) => {
+test('CHECKOUT-01: complete an order', { tag: '@smoke' }, async ({ page }) => {
   const checkoutPage = new CheckoutPage(page);
 
   await checkoutPage.fillDetails(newCustomer());

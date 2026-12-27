@@ -29,6 +29,8 @@ Every validator verdict and every manual intervention, newest last.
 | 2026-12-27 | Phase 2 negatives | LOGIN-04/05, CHECKOUT-04 | validator | **PASS** on first review. 27/27 with `--repeat-each=3 --retries=0`; each test failed when its message, URL or missing field was broken. |
 | 2026-12-27 | Phase 2 sorting | SORT-01/02 | script-writer | Added sorting to `pages/inventory-page.ts` (existing members unchanged) and wrote `tests/sort.spec.ts`. Each test first checks the default order differs from the expected one. 4/4 with Cart passed. |
 | 2026-12-27 | Phase 2 sorting | SORT-01/02 | validator | **PASS** on first review. 6/6 with `--repeat-each=3 --retries=0`; failed with the expected order reversed and with the sort step removed. One Cart/Checkout regression run hit the other validator's temporary break in `checkout.spec.ts` at the same moment and passed on rerun. Orchestrator checked no break edit reached a commit. Lesson: run validators one at a time when their files share a run. |
+| 2026-12-27 | Phase 2 smoke | LOGIN-01, CART-01, CHECKOUT-01 | script-writer | Added `{ tag: '@smoke' }` to the three tests and an `npm run test:smoke` script; `--grep @smoke --list` shows exactly those 3. 11/11 in the three specs passed. |
+| 2026-12-27 | Phase 2 smoke | - | Orchestrator | Reviewed the diff: tags only, no test body changed, so no validator break checks were needed (those tests were already validated). Split CI into a `smoke` job and a `full` job that needs it. |
 
 ### Summary (Swag Labs)
 

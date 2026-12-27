@@ -5,7 +5,7 @@ import { InventoryPage } from '../pages/inventory-page';
 const product = 'Sauce Labs Backpack';
 
 test.describe('Cart', () => {
-  test('CART-01: added product is listed in the cart', async ({ page }) => {
+  test('CART-01: added product is listed in the cart', { tag: '@smoke' }, async ({ page }) => {
     const inventoryPage = new InventoryPage(page);
     const cartPage = new CartPage(page);
     const price = await inventoryPage.productPrice(product).innerText();
