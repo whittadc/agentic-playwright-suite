@@ -14,16 +14,26 @@ there. docs/run-log.md keeps the history of both.
 
 ## Phase 1 scope (now)
 Four features, each with 2-3 cases: at least one happy path and one negative path.
-About 10-12 cases in total. Do not add more without asking.
+About 10-12 cases in total. Do not add more without asking (phase 2 below was asked for).
 - Login: valid user reaches Products; wrong password; locked-out user
 - Cart: add a product and see it in the cart; remove it and the cart is empty
 - Checkout: complete an order; missing first name; missing postal code
 - Session: logout returns to login; opening the shop without logging in is refused
 
-## Phase 2 (not now: do not start these)
-Smoke tag with one smoke job in CI, product sorting, saucedemo's deliberately
-faulty users (problem_user, error_user), cross-browser runs and reporting.
-saucedemo has no API, so API tests would need a separate practice API.
+## Phase 2 (now, approved by the human)
+Commit locally only; nothing is pushed until the human has reviewed it.
+- More negative cases: LOGIN-04 empty username, LOGIN-05 empty password,
+  CHECKOUT-04 empty last name
+- Sorting: SORT-01 price low to high, SORT-02 name Z to A
+- Known defects: DEFECT-01 problem_user, DEFECT-02 error_user. These document
+  real bugs in the site's deliberately faulty users. They assert the correct
+  behaviour and are marked with Playwright's `test.fail()` and a note, so CI
+  stays green while the bug exists and turns red if the site ever fixes it.
+  This is the only allowed use of `test.fail()`.
+- Smoke: tag LOGIN-01, CART-01 and CHECKOUT-01 with `@smoke`; CI runs a fast
+  smoke job first and the full suite only if it passes.
+- Not yet: API tests (Swag Labs has none; adding a separate practice API needs
+  the human's go-ahead) and cross-browser runs.
 
 ## Roles and models
 - You, the main session, are the orchestrator (Opus). Plan, delegate, review
@@ -73,7 +83,8 @@ For each feature stage:
   own browser context. No cleanup on the site is needed.
 
 ## Rules
-- Never weaken, skip or loosen a test to get a pass.
+- Never weaken, skip or loosen a test to get a pass. `test.fail()` is only for
+  the known-defect cases in phase 2, each with a note naming the bug.
 - No real secrets in the repo.
 - Locators: getByRole, getByLabel or getByTestId first. Playwright is set to
   read saucedemo's data-test attribute as the test ID. No brittle XPath.

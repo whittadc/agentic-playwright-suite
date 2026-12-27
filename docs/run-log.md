@@ -23,6 +23,8 @@ Every validator verdict and every manual intervention, newest last.
 | 2026-12-26 | M4 Session | SESSION-01..02 | validator | **PASS** on first review. 6/6 with `--repeat-each=3 --retries=0`; each assertion failed when broken, and removing the logout step failed SESSION-01. One inverted check (Login button visible to hidden) sometimes still passed, because the URL changes before the form renders; the real assertion was shown not to be hollow. |
 | 2026-12-26 | M2-M4 | all | Full suite | `npx playwright test --retries=0`: 10/10 in 2.6 s locally. |
 | 2026-12-27 | M5 | all | CI | Pushed M0-M4. GitHub Actions runs 8 (push), 9 and 10 (manual "Run workflow") all green on GitHub-hosted runners. README rewritten for Swag Labs with the probe results. |
+| 2026-12-27 | Phase 2 | - | Human decision | Asked for further tests that would impress a recruiter (smoke, API, more negatives), committed locally for review before any push. |
+| 2026-12-27 | Phase 2 | - | Orchestration | Planned 7 cases (LOGIN-04/05, CHECKOUT-04, SORT-01/02, DEFECT-01/02) plus a `@smoke` CI job. API tests held: Swag Labs has none, and adding a separate practice API needs the human's go-ahead. Negatives and Sorting writers ran in parallel on separate files. |
 
 ### Summary (Swag Labs)
 

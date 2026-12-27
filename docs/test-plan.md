@@ -1,7 +1,8 @@
 # Test plan
 
 Site under test: https://www.saucedemo.com (Swag Labs)
-Browser: Chromium. Phase 1 covers four features with 10 cases.
+Browser: Chromium. Phase 1 covers four features with 10 cases; phase 2 adds 7.
+Cases tagged `@smoke` run in CI's fast smoke job first.
 
 Status: `planned`, `pass` or `blocked` (with the reason).
 
@@ -17,6 +18,8 @@ live site.
 | LOGIN-01 | happy | Log in as `standard_user` | The Products page opens with the product list | pass |
 | LOGIN-02 | negative | Log in as `standard_user` with a wrong password | "Username and password do not match any user in this service" shows; user stays on the login page | pass |
 | LOGIN-03 | negative | Log in as `locked_out_user` | "Sorry, this user has been locked out." shows; user stays on the login page | pass |
+| LOGIN-04 | negative | Log in with the username left empty | "Username is required" shows; user stays on the login page | planned |
+| LOGIN-05 | negative | Log in with the password left empty | "Password is required" shows; user stays on the login page | planned |
 
 ## Cart
 
@@ -32,6 +35,7 @@ live site.
 | CHECKOUT-01 | happy | With one product in the cart, check out with a made-up name and postal code and finish | "Thank you for your order!" shows and the cart badge is gone | pass |
 | CHECKOUT-02 | negative | Continue checkout with the first name left empty | "First Name is required" shows; the order overview does not open | pass |
 | CHECKOUT-03 | negative | Continue checkout with the postal code left empty | "Postal Code is required" shows; the order overview does not open | pass |
+| CHECKOUT-04 | negative | Continue checkout with the last name left empty | "Last Name is required" shows; the order overview does not open | planned |
 
 ## Session
 
@@ -39,6 +43,29 @@ live site.
 |----|------|------|-----------------|--------|
 | SESSION-01 | happy | Log out from the menu | The login page shows, and opening the Products page again is refused | pass |
 | SESSION-02 | negative | Open the Products page without logging in | The login page shows the "You can only access '/inventory.html' when you are logged in." error | pass |
+
+## Sorting (phase 2)
+
+| ID | Type | Case | Expected result | Status |
+|----|------|------|-----------------|--------|
+| SORT-01 | happy | Sort products by price, low to high | Every listed price is no lower than the one before it | planned |
+| SORT-02 | happy | Sort products by name, Z to A | The product names are in reverse alphabetical order | planned |
+
+## Known defects (phase 2)
+
+These assert the correct behaviour for the site's deliberately faulty users and
+are marked `test.fail()`, so they pass while the bug exists. script-writer
+confirms each bug on the live site first; if a bug is not there, the case is
+reported back rather than changed.
+
+| ID | Type | Case | Expected result (correct behaviour) | Status |
+|----|------|------|-------------------------------------|--------|
+| DEFECT-01 | negative | Log in as `problem_user` and view the products | Each product shows its own image (bug: they all show the same image) | planned |
+| DEFECT-02 | negative | Log in as `error_user` and complete a checkout | "Thank you for your order!" shows (bug: the order cannot be completed) | planned |
+
+## Smoke set (phase 2)
+
+`@smoke` tags: LOGIN-01, CART-01, CHECKOUT-01.
 
 ## Notes
 - saucedemo keeps login and cart state in the browser, so each test starts clean
