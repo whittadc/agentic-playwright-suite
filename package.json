@@ -1,0 +1,19 @@
+{
+  "name": "playwright-portfolio",
+  "version": "1.0.0",
+  "description": "AI-built Playwright test suite for automationexercise.com",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "report": "playwright show-report"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12"
+  },
+  "private": true
+}
