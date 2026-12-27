@@ -27,6 +27,8 @@ Every validator verdict and every manual intervention, newest last.
 | 2026-12-27 | Phase 2 | - | Orchestration | Planned 7 cases (LOGIN-04/05, CHECKOUT-04, SORT-01/02, DEFECT-01/02) plus a `@smoke` CI job. API tests held: Swag Labs has none, and adding a separate practice API needs the human's go-ahead. Negatives and Sorting writers ran in parallel on separate files. |
 | 2026-12-27 | Phase 2 negatives | LOGIN-04/05, CHECKOUT-04 | script-writer | Added to `tests/login.spec.ts` and `tests/checkout.spec.ts`; messages match the live site. 9/9 in those files passed. |
 | 2026-12-27 | Phase 2 negatives | LOGIN-04/05, CHECKOUT-04 | validator | **PASS** on first review. 27/27 with `--repeat-each=3 --retries=0`; each test failed when its message, URL or missing field was broken. |
+| 2026-12-27 | Phase 2 sorting | SORT-01/02 | script-writer | Added sorting to `pages/inventory-page.ts` (existing members unchanged) and wrote `tests/sort.spec.ts`. Each test first checks the default order differs from the expected one. 4/4 with Cart passed. |
+| 2026-12-27 | Phase 2 sorting | SORT-01/02 | validator | **PASS** on first review. 6/6 with `--repeat-each=3 --retries=0`; failed with the expected order reversed and with the sort step removed. One Cart/Checkout regression run hit the other validator's temporary break in `checkout.spec.ts` at the same moment and passed on rerun. Orchestrator checked no break edit reached a commit. Lesson: run validators one at a time when their files share a run. |
 
 ### Summary (Swag Labs)
 

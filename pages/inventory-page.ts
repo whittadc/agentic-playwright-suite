@@ -3,10 +3,16 @@ import type { Locator, Page } from '@playwright/test';
 export class InventoryPage {
   readonly cartLink: Locator;
   readonly cartBadge: Locator;
+  readonly sortDropdown: Locator;
+  readonly productNames: Locator;
+  readonly productPrices: Locator;
 
   constructor(private readonly page: Page) {
     this.cartLink = page.getByTestId('shopping-cart-link');
     this.cartBadge = page.getByTestId('shopping-cart-badge');
+    this.sortDropdown = page.getByTestId('product-sort-container');
+    this.productNames = page.getByTestId('inventory-item-name');
+    this.productPrices = page.getByTestId('inventory-item-price');
   }
 
   product(name: string) {
@@ -19,6 +25,10 @@ export class InventoryPage {
 
   async addToCart(name: string) {
     await this.product(name).getByRole('button', { name: 'Add to cart' }).click();
+  }
+
+  async sortBy(option: 'Price (low to high)' | 'Name (Z to A)') {
+    await this.sortDropdown.selectOption({ label: option });
   }
 
   async openCart() {

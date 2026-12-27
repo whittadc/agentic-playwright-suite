@@ -48,8 +48,8 @@ live site.
 
 | ID | Type | Case | Expected result | Status |
 |----|------|------|-----------------|--------|
-| SORT-01 | happy | Sort products by price, low to high | Every listed price is no lower than the one before it | planned |
-| SORT-02 | happy | Sort products by name, Z to A | The product names are in reverse alphabetical order | planned |
+| SORT-01 | happy | Sort products by price, low to high | Every listed price is no lower than the one before it | pass |
+| SORT-02 | happy | Sort products by name, Z to A | The product names are in reverse alphabetical order | pass |
 
 ## Known defects (phase 2)
 
