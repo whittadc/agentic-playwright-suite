@@ -94,9 +94,11 @@ From [docs/run-log.md](docs/run-log.md):
 The API calls now retry. A "queue full" page during a browser step can still
 cause a rare failure.
 
-**CI:** the site sometimes answers GitHub-hosted runners with HTTP 403. The
-workflow checks this first and stops in seconds with a clear message, instead
-of letting every test time out. When the site lets the runner in, all 9 pass.
+**CI:** the demo site blocks GitHub-hosted runners some of the time (HTTP 403
+from Cloudflare), so CI results depend on the runner rather than the code.
+When the runner gets through, all 9 pass in about 17 s. The workflow checks
+the site first and stops early, with a clear message, if the block is
+already in place; a block that starts mid-run still shows as test timeouts.
 
 **Findings about the site**
 - Searching "dress" also lists products whose names do not contain the word, probably because search matches categories.

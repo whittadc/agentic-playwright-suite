@@ -27,6 +27,7 @@ Every validator verdict and every manual intervention, newest last.
 | 2026-12-26 | CI | all | First CI run | Pushed to GitHub. All 9 tests failed on the GitHub runner after ~9 min: pages loaded but no elements appeared, and the account API returned HTML instead of JSON. Locally the suite passes 9/9. The site is behind Cloudflare; suspected bot check for cloud runners. Added a fail-fast reachability check to the workflow to confirm. |
 | 2026-12-26 | CI | all | Second CI run | Confirmed: the site answers GitHub-hosted runners with HTTP 403 for both pages and the API (200 locally). The first check only looked for a Cloudflare challenge header, so it missed this; it now fails on any non-200. The tests themselves are unchanged. |
 | 2026-12-26 | CI | all | Third CI run | Site answered HTTP 200 this time; 9/9 passed in 17.2 s with no retries. The block depends on which GitHub runner a job gets, so CI can still fail fast at the reachability check. |
+| 2026-12-26 | CI | all | Fourth CI run | Reachability check got HTTP 200, but every test then timed out in the browser. The site blocks GitHub-hosted runners intermittently, even partway through a job, so the check cannot catch every case. Tests unchanged; they pass locally and passed in run 3. |
 
 ## Summary (phase 1)
 
@@ -36,5 +37,5 @@ Every validator verdict and every manual intervention, newest last.
 | First-pass approval | 2 of 4 features (Login, Cart); 5 of 9 cases |
 | Rejections | 2: Signup (site-load flakiness broke cleanup; getByText heading) and Search (getByPlaceholder instead of getByRole). Both passed on the second review. |
 | Flaky tests | SIGNUP-01: 2 of 18 repeat runs, caused by the site under load. API calls now retry; a "queue full" page during a UI step is still possible. |
-| CI on GitHub | 9/9 passed (run 3). Runs 1-2 failed because the site answered the runner with HTTP 403; a reachability check now stops the job in seconds with a clear message when that happens. |
+| CI on GitHub | 1 of 4 runs green (run 3: 9/9 in 17 s). The others failed because the site blocks GitHub-hosted runners intermittently (HTTP 403). A reachability check stops the job early when the block is already in place at the start. |
 | Manual interventions | 2 human stage approvals (0 and 1); agent-loading workaround; one possible leftover made-up account that could not be removed. |
