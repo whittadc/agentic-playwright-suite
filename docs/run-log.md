@@ -13,6 +13,10 @@ Every validator verdict and every manual intervention, newest last.
 | 2026-12-26 | M1 Login | - | Workaround | Project agents still did not load in this session. Ran general-purpose agents on Sonnet with each agent's current instructions copied verbatim. |
 | 2026-12-26 | M1 Login | LOGIN-01..03 | script-writer | Wrote `fixtures/users.ts` (public demo users and password), `pages/login-page.ts`, `tests/login.spec.ts`. Both planned error messages match the live site. 3/3 passed in 1.5 s. |
 | 2026-12-26 | M1 Login | LOGIN-01..03 | validator | **PASS** on first review. `--repeat-each=3 --retries=0`: 9/9. All 9 assertions failed when broken one at a time; file restored byte-identical. Locators: getByRole and getByTestId only. |
+| 2026-12-26 | M1 Login | - | Human review | Approved the Login pilot; asked to run M2 to M5. |
+| 2026-12-26 | M2-M4 | - | Orchestration | Cart first (it creates the shared logged-in fixture and cart page object), then Checkout and Session writers in parallel on separate files. |
+| 2026-12-26 | M2 Cart | CART-01..02 | script-writer | Wrote `fixtures/logged-in.ts`, `pages/inventory-page.ts`, `pages/cart-page.ts`, `tests/cart.spec.ts`. 2/2 passed in 1.2 s. |
+| 2026-12-26 | M2 Cart | CART-01..02 | validator | **PASS** on first review. 6/6 with `--repeat-each=3 --retries=0`; each of 9 expectations failed when broken, as did removing the remove step. |
 
 ## Phase 1 on automationexercise.com (retired)
 

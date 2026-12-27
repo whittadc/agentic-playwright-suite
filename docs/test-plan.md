@@ -22,8 +22,8 @@ live site.
 
 | ID | Type | Case | Expected result | Status |
 |----|------|------|-----------------|--------|
-| CART-01 | happy | Add a product and open the cart | The cart badge shows 1, and the cart lists that product with its name, price and quantity 1 | planned |
-| CART-02 | negative | Remove the only product from the cart | The cart has no items and the cart badge is gone | planned |
+| CART-01 | happy | Add a product and open the cart | The cart badge shows 1, and the cart lists that product with its name, price and quantity 1 | pass |
+| CART-02 | negative | Remove the only product from the cart | The cart has no items and the cart badge is gone | pass |
 
 ## Checkout
 
