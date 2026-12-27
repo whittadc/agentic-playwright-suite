@@ -24,6 +24,7 @@ Every validator verdict and every manual intervention, newest last.
 | 2026-12-26 | 1 Login | - | Human review | Approved the Login pilot; asked to run stages 2-4. |
 | 2026-12-26 | 2-4 | all | Full suite | `npx playwright test --retries=0`: 9/9 passed in 11.1 s. |
 | 2026-12-26 | 5 README | - | Human | Asked for the README, a code review and a GitHub push. Orchestrator review found no issues; removed the unused `.gitkeep` files. |
+| 2026-12-26 | CI | all | First CI run | Pushed to GitHub. All 9 tests failed on the GitHub runner after ~9 min: pages loaded but no elements appeared, and the account API returned HTML instead of JSON. Locally the suite passes 9/9. The site is behind Cloudflare; suspected bot check for cloud runners. Added a fail-fast reachability check to the workflow to confirm. |
 
 ## Summary (phase 1)
 
