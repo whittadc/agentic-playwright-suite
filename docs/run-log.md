@@ -21,3 +21,16 @@ Every validator verdict and every manual intervention, newest last.
 | 2026-12-26 | 3 Search | SEARCH-01..02 | validator | **PASS** (second review). 6/6 with `--repeat-each=3 --retries=0`; each case failed when broken. CSS kept for the icon-only search button and product names (no role or data-qa). |
 | 2026-12-26 | 4 Cart | CART-01..02 | script-writer | Wrote `pages/cart-page.ts`, `tests/cart.spec.ts` (guest cart, no account). 2/2 passed. |
 | 2026-12-26 | 4 Cart | CART-01..02 | validator | **PASS** on first review. 6/6 with `--repeat-each=3 --retries=0`; each case failed when broken, except changing CART-02's count 0 to 1, which passed because the row was still there just after the click (removing the delete step does fail it). CSS kept for cart rows and the remove icon (no role, name or data-qa). |
+| 2026-12-26 | 1 Login | - | Human review | Approved the Login pilot; asked to run stages 2-4. |
+| 2026-12-26 | 2-4 | all | Full suite | `npx playwright test --retries=0`: 9/9 passed in 11.1 s. |
+| 2026-12-26 | 5 README | - | Human | Asked for the README, a code review and a GitHub push. Orchestrator review found no issues; removed the unused `.gitkeep` files. |
+
+## Summary (phase 1)
+
+| Measure | Result |
+|---------|--------|
+| Cases planned / passed / blocked | 9 / 9 / 0 |
+| First-pass approval | 2 of 4 features (Login, Cart); 5 of 9 cases |
+| Rejections | 2: Signup (site-load flakiness broke cleanup; getByText heading) and Search (getByPlaceholder instead of getByRole). Both passed on the second review. |
+| Flaky tests | SIGNUP-01: 2 of 18 repeat runs, caused by the site under load. API calls now retry; a "queue full" page during a UI step is still possible. |
+| Manual interventions | 2 human stage approvals (0 and 1); agent-loading workaround; one possible leftover made-up account that could not be removed. |
