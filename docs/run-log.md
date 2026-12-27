@@ -25,6 +25,8 @@ Every validator verdict and every manual intervention, newest last.
 | 2026-12-27 | M5 | all | CI | Pushed M0-M4. GitHub Actions runs 8 (push), 9 and 10 (manual "Run workflow") all green on GitHub-hosted runners. README rewritten for Swag Labs with the probe results. |
 | 2026-12-27 | Phase 2 | - | Human decision | Asked for further tests that would impress a recruiter (smoke, API, more negatives), committed locally for review before any push. |
 | 2026-12-27 | Phase 2 | - | Orchestration | Planned 7 cases (LOGIN-04/05, CHECKOUT-04, SORT-01/02, DEFECT-01/02) plus a `@smoke` CI job. API tests held: Swag Labs has none, and adding a separate practice API needs the human's go-ahead. Negatives and Sorting writers ran in parallel on separate files. |
+| 2026-12-27 | Phase 2 negatives | LOGIN-04/05, CHECKOUT-04 | script-writer | Added to `tests/login.spec.ts` and `tests/checkout.spec.ts`; messages match the live site. 9/9 in those files passed. |
+| 2026-12-27 | Phase 2 negatives | LOGIN-04/05, CHECKOUT-04 | validator | **PASS** on first review. 27/27 with `--repeat-each=3 --retries=0`; each test failed when its message, URL or missing field was broken. |
 
 ### Summary (Swag Labs)
 

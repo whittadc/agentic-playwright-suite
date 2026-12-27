@@ -18,8 +18,8 @@ live site.
 | LOGIN-01 | happy | Log in as `standard_user` | The Products page opens with the product list | pass |
 | LOGIN-02 | negative | Log in as `standard_user` with a wrong password | "Username and password do not match any user in this service" shows; user stays on the login page | pass |
 | LOGIN-03 | negative | Log in as `locked_out_user` | "Sorry, this user has been locked out." shows; user stays on the login page | pass |
-| LOGIN-04 | negative | Log in with the username left empty | "Username is required" shows; user stays on the login page | planned |
-| LOGIN-05 | negative | Log in with the password left empty | "Password is required" shows; user stays on the login page | planned |
+| LOGIN-04 | negative | Log in with the username left empty | "Username is required" shows; user stays on the login page | pass |
+| LOGIN-05 | negative | Log in with the password left empty | "Password is required" shows; user stays on the login page | pass |
 
 ## Cart
 
@@ -35,7 +35,7 @@ live site.
 | CHECKOUT-01 | happy | With one product in the cart, check out with a made-up name and postal code and finish | "Thank you for your order!" shows and the cart badge is gone | pass |
 | CHECKOUT-02 | negative | Continue checkout with the first name left empty | "First Name is required" shows; the order overview does not open | pass |
 | CHECKOUT-03 | negative | Continue checkout with the postal code left empty | "Postal Code is required" shows; the order overview does not open | pass |
-| CHECKOUT-04 | negative | Continue checkout with the last name left empty | "Last Name is required" shows; the order overview does not open | planned |
+| CHECKOUT-04 | negative | Continue checkout with the last name left empty | "Last Name is required" shows; the order overview does not open | pass |
 
 ## Session
 

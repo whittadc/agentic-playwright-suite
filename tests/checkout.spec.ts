@@ -50,3 +50,13 @@ test('CHECKOUT-03: postal code is required', async ({ page }) => {
   await expect(page).toHaveURL('/checkout-step-one.html');
   await expect(checkoutPage.finishButton).toBeHidden();
 });
+
+test('CHECKOUT-04: last name is required', async ({ page }) => {
+  const checkoutPage = new CheckoutPage(page);
+
+  await checkoutPage.fillDetails({ ...newCustomer(), lastName: '' });
+
+  await expect(checkoutPage.errorMessage).toContainText('Last Name is required');
+  await expect(page).toHaveURL('/checkout-step-one.html');
+  await expect(checkoutPage.finishButton).toBeHidden();
+});

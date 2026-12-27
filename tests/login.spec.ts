@@ -36,4 +36,20 @@ test.describe('Login', () => {
     await expect(page).toHaveURL('/');
     await expect(loginPage.loginButton).toBeVisible();
   });
+
+  test('LOGIN-04: username is required', async ({ page }) => {
+    await loginPage.login('', demoPassword);
+
+    await expect(loginPage.errorMessage).toContainText('Username is required');
+    await expect(page).toHaveURL('/');
+    await expect(loginPage.loginButton).toBeVisible();
+  });
+
+  test('LOGIN-05: password is required', async ({ page }) => {
+    await loginPage.login(users.standard, '');
+
+    await expect(loginPage.errorMessage).toContainText('Password is required');
+    await expect(page).toHaveURL('/');
+    await expect(loginPage.loginButton).toBeVisible();
+  });
 });
