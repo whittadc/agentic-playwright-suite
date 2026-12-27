@@ -65,6 +65,9 @@ Commit locally only; nothing is pushed until the human has reviewed it.
 ## Layout
 - docs/test-plan.md: cases with IDs (e.g. LOGIN-01), each marked happy or negative
 - docs/run-log.md: every validator verdict and every time the human stepped in
+- docs/adding-tests.md: how a manual test case becomes an automated one
+- docs/maintenance.md: fallback locators, the healer agent and the drift drill
+- .claude/agents/: script-writer, validator, healer
 - pages/: page objects (locators and actions)
 - tests/: specs, one file per feature
 - fixtures/: shared fixtures (e.g. a page that is already logged in)
