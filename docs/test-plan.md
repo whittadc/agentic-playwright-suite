@@ -57,8 +57,8 @@ UI cases run on Chromium, Firefox, WebKit and a mobile viewport.
 | NET-01 | resilience | Load Products while every product image request fails | All products are still listed with names and prices, and one can be added to the cart | pass |
 | A11Y-01 | accessibility | Scan the login page with axe (WCAG 2 A and AA rules) | No critical or serious violations | pass |
 | A11Y-02 | accessibility | Scan the Products page with axe (WCAG 2 A and AA rules) | No critical or serious violations | pass |
-| HEAL-01 | maintenance | A key element's main locator stops matching (simulated site change) | The backup locator is used, the test continues, and a "locator-fallback" warning naming the main locator is recorded | planned |
-| HEAL-02 | maintenance | Both the main and the backup locator stop matching | The step fails with a message naming both locators | planned |
+| HEAL-01 | maintenance | A key element's main locator stops matching (simulated site change) | The backup locator is used, the test continues, and a "locator-fallback" warning naming the main locator is recorded | pass |
+| HEAL-02 | maintenance | Both the main and the backup locator stop matching | The step fails with a message naming both locators | pass |
 
 ## Sorting (phase 2)
 

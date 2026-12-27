@@ -1,4 +1,5 @@
 import type { Locator, Page } from '@playwright/test';
+import { withFallback } from './locators';
 
 export class InventoryPage {
   readonly cartLink: Locator;
@@ -26,7 +27,11 @@ export class InventoryPage {
   }
 
   async addToCart(name: string) {
-    await this.product(name).getByRole('button', { name: 'Add to cart' }).click();
+    const main = this.product(name).getByRole('button', { name: 'Add to cart' });
+    // The site's test IDs are the product name in lower case, with dashes for spaces.
+    const slug = name.toLowerCase().replaceAll(' ', '-');
+    const backup = this.product(name).getByTestId(`add-to-cart-${slug}`);
+    await (await withFallback(main, backup, `Add to cart (${name})`)).click();
   }
 
   async sortBy(option: 'Price (low to high)' | 'Name (Z to A)') {
@@ -34,6 +39,8 @@ export class InventoryPage {
   }
 
   async openCart() {
-    await this.cartLink.click();
+    // Backup is the link's CSS class: it has no accessible name to use instead.
+    const backup = this.page.locator('.shopping_cart_link');
+    await (await withFallback(this.cartLink, backup, 'Cart link')).click();
   }
 }
