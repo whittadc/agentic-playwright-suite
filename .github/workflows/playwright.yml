@@ -3,14 +3,12 @@ name: Playwright tests
 on:
   push:
   pull_request:
+  # Lets the owner rerun CI from the Actions tab without a new push.
+  workflow_dispatch:
 
 jobs:
   test:
-    # Runs on the owner's own PC. The demo site blocks GitHub-hosted runners
-    # (HTTP 403 from Cloudflare) but allows a home network.
-    runs-on: [self-hosted, Windows, X64]
-    # The repo is public: never run code from a fork's pull request on this PC.
-    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
@@ -18,12 +16,14 @@ jobs:
         with:
           node-version: lts/*
           cache: npm
+      # The demo site sits behind Cloudflare and sometimes answers GitHub-hosted
+      # runners with HTTP 403. Stop early with a clear message when it does.
       - name: Check the site is reachable from this runner
         run: node scripts/check-site.mjs
       - name: Install dependencies
         run: npm ci
       - name: Install Chromium
-        run: npx playwright install chromium
+        run: npx playwright install --with-deps chromium
       - name: Run tests
         run: npx playwright test
       - name: Upload report

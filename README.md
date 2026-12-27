@@ -55,7 +55,7 @@ tests/      one spec per feature
 fixtures/   ad-block.ts: blocks ad and tracker hosts
             test-user.ts: creates a unique user through the site's API before a test, deletes it after
 docs/       test-plan.md and run-log.md
-.github/workflows/playwright.yml   runs the suite on every push and pull request (self-hosted runner)
+.github/workflows/playwright.yml   runs the suite on every push and pull request
 scripts/check-site.mjs             checks the site is reachable before CI runs the tests
 ```
 
@@ -95,13 +95,15 @@ From [docs/run-log.md](docs/run-log.md):
 The API calls now retry. A "queue full" page during a browser step can still
 cause a rare failure.
 
-**CI:** the demo site blocks GitHub's own cloud runners some of the time
-(HTTP 403 from Cloudflare): only 1 of the first 4 runs there got through,
-and that one passed 9/9 in about 17 s. CI therefore runs on a self-hosted
-runner on the owner's PC, which the site allows. A check script
-(`scripts/check-site.mjs`) still runs first and stops the job with a clear
-message if the site is unreachable. Pull requests from forks never run on
-that machine.
+**CI:** the suite runs on GitHub's own runners on every push and pull
+request, and can be rerun from the Actions tab. The demo site sits behind
+Cloudflare and often blocks those shared runner addresses (HTTP 403): in the
+first four runs only one got through, and it passed 9/9 in about 17 s, so a
+red run here usually means the site refused the runner, not that a test broke.
+The workflow first runs `scripts/check-site.mjs`, which stops the job with a
+clear message if the site is refusing the runner. A block that starts mid-run
+still shows up as test timeouts. A self-hosted runner would avoid the block,
+but GitHub advises against them on public repos, so CI stays on GitHub's runners.
 
 **Findings about the site**
 - Searching "dress" also lists products whose names do not contain the word, probably because search matches categories.
