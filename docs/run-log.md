@@ -17,6 +17,8 @@ Every validator verdict and every manual intervention, newest last.
 | 2026-12-26 | M2-M4 | - | Orchestration | Cart first (it creates the shared logged-in fixture and cart page object), then Checkout and Session writers in parallel on separate files. |
 | 2026-12-26 | M2 Cart | CART-01..02 | script-writer | Wrote `fixtures/logged-in.ts`, `pages/inventory-page.ts`, `pages/cart-page.ts`, `tests/cart.spec.ts`. 2/2 passed in 1.2 s. |
 | 2026-12-26 | M2 Cart | CART-01..02 | validator | **PASS** on first review. 6/6 with `--repeat-each=3 --retries=0`; each of 9 expectations failed when broken, as did removing the remove step. |
+| 2026-12-26 | M3 Checkout | CHECKOUT-01..03 | script-writer | Wrote `pages/checkout-page.ts`, `tests/checkout.spec.ts` (made-up customer per run). All planned messages match the live site. 3/3 passed in 3.1 s. |
+| 2026-12-26 | M3 Checkout | CHECKOUT-01..03 | validator | **PASS** on first review. 9/9 with `--repeat-each=3 --retries=0`; every assertion failed when broken, and filling the missing field made each negative case fail. |
 
 ## Phase 1 on automationexercise.com (retired)
 

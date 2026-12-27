@@ -29,9 +29,9 @@ live site.
 
 | ID | Type | Case | Expected result | Status |
 |----|------|------|-----------------|--------|
-| CHECKOUT-01 | happy | With one product in the cart, check out with a made-up name and postal code and finish | "Thank you for your order!" shows and the cart badge is gone | planned |
-| CHECKOUT-02 | negative | Continue checkout with the first name left empty | "First Name is required" shows; the order overview does not open | planned |
-| CHECKOUT-03 | negative | Continue checkout with the postal code left empty | "Postal Code is required" shows; the order overview does not open | planned |
+| CHECKOUT-01 | happy | With one product in the cart, check out with a made-up name and postal code and finish | "Thank you for your order!" shows and the cart badge is gone | pass |
+| CHECKOUT-02 | negative | Continue checkout with the first name left empty | "First Name is required" shows; the order overview does not open | pass |
+| CHECKOUT-03 | negative | Continue checkout with the postal code left empty | "Postal Code is required" shows; the order overview does not open | pass |
 
 ## Session
 
