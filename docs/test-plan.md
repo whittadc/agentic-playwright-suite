@@ -17,8 +17,8 @@ Status: `planned`, `pass` or `blocked` (with the reason).
 
 | ID | Type | Case | Expected result | Status |
 |----|------|------|-----------------|--------|
-| SIGNUP-01 | happy | Register a new user with a unique email and fill in account details | "Account Created!" shows, then "Logged in as <name>"; account is deleted at the end | planned |
-| SIGNUP-02 | negative | Start signup with an email that is already registered | "Email Address already exist!" shows; no account is created | planned |
+| SIGNUP-01 | happy | Register a new user with a unique email and fill in account details | "Account Created!" shows, then "Logged in as <name>"; account is deleted at the end | pass |
+| SIGNUP-02 | negative | Start signup with an email that is already registered | "Email Address already exist!" shows; no account is created | pass |
 
 ## Product search
 
