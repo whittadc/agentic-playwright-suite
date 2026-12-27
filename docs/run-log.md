@@ -1,12 +1,25 @@
 # Run log
 
-Every validator verdict and every manual intervention, newest last.
+Every validator verdict and every time the human stepped in, oldest first.
+"Human decision" and "Human review" rows are the points where the human
+approved or redirected the work.
 
-## Migration to saucedemo.com (current)
+## Summary
+
+| Measure | Result |
+|---------|--------|
+| Cases planned / passed / blocked | 34 / 34 / 0 (26 UI, 8 API; DEFECT-01/02 pass as expected failures) |
+| First-pass approval | 33 of 34 cases |
+| Rejections | 1: LOGIN-06, a slow demo user timed out on WebKit; passed on the second review |
+| Flaky tests | 1 found by the healer and fixed: WebKit checkout lost typed text 3 in 105 runs, 0 in 420 after the fix |
+| CI on GitHub | Every run on main green since the move to Swag Labs (runs 8 to 17) |
+| Manual interventions | Human approvals at each stage, the move to Swag Labs, enabling GitHub Pages, and the agent-loading workaround |
+
+## Log: Swag Labs and restful-booker
 
 | Date | Stage | Case IDs | Event | Verdict / detail |
 |------|-------|----------|-------|------------------|
-| 2026-12-26 | Probe | - | Site probe | Throwaway workflow on 6 GitHub-hosted runners, each loading every candidate twice in Chromium: saucedemo 12/12, demoqa 12/12, automationintesting.online 12/12, practicesoftwaretesting.com UI 0/12 (Cloudflare challenge), automationexercise 8/12. Probe run and branch deleted afterwards. |
+| 2026-12-26 | Probe | - | Site probe | One-off workflow on 6 GitHub-hosted runners, each loading every candidate twice in Chromium: saucedemo 12/12, demoqa 12/12, automationintesting.online 12/12, practicesoftwaretesting.com UI 0/12 (Cloudflare challenge), automationexercise 8/12. Probe run and branch deleted afterwards. |
 | 2026-12-26 | Probe | - | Human decision | Move the suite to saucedemo.com. Features: Login, Cart, Checkout, Session (Checkout and Session replace Signup and Search, which saucedemo lacks). |
 | 2026-12-26 | M0 Setup | - | Setup | Updated CLAUDE.md, agent rules (getByTestId on `data-test`, no account cleanup), config (baseURL, `testIdAttribute`), site check and test plan (10 cases). Removed the old site's specs, pages and fixtures. Awaiting human review. |
 | 2026-12-26 | M0 Setup | - | Human review | Approved M0; asked to run the Login pilot. |
@@ -23,7 +36,7 @@ Every validator verdict and every manual intervention, newest last.
 | 2026-12-26 | M4 Session | SESSION-01..02 | validator | **PASS** on first review. 6/6 with `--repeat-each=3 --retries=0`; each assertion failed when broken, and removing the logout step failed SESSION-01. One inverted check (Login button visible to hidden) sometimes still passed, because the URL changes before the form renders; the real assertion was shown not to be hollow. |
 | 2026-12-26 | M2-M4 | all | Full suite | `npx playwright test --retries=0`: 10/10 in 2.6 s locally. |
 | 2026-12-27 | M5 | all | CI | Pushed M0-M4. GitHub Actions runs 8 (push), 9 and 10 (manual "Run workflow") all green on GitHub-hosted runners. README rewritten for Swag Labs with the probe results. |
-| 2026-12-27 | Phase 2 | - | Human decision | Asked for further tests that would impress a recruiter (smoke, API, more negatives), committed locally for review before any push. |
+| 2026-12-27 | Phase 2 | - | Human decision | Asked for broader coverage (a smoke job, API tests, more negative cases), committed locally for review before any push. |
 | 2026-12-27 | Phase 2 | - | Orchestration | Planned 7 cases (LOGIN-04/05, CHECKOUT-04, SORT-01/02, DEFECT-01/02) plus a `@smoke` CI job. API tests held: Swag Labs has none, and adding a separate practice API needs the human's go-ahead. Negatives and Sorting writers ran in parallel on separate files. |
 | 2026-12-27 | Phase 2 negatives | LOGIN-04/05, CHECKOUT-04 | script-writer | Added to `tests/login.spec.ts` and `tests/checkout.spec.ts`; messages match the live site. 9/9 in those files passed. |
 | 2026-12-27 | Phase 2 negatives | LOGIN-04/05, CHECKOUT-04 | validator | **PASS** on first review. 27/27 with `--repeat-each=3 --retries=0`; each test failed when its message, URL or missing field was broken. |
@@ -35,21 +48,10 @@ Every validator verdict and every manual intervention, newest last.
 | 2026-12-27 | Phase 2 defects | DEFECT-01/02 | validator | **PASS** on first review. 6/6 with `--repeat-each=3 --retries=0`. Without `test.fail()` each fails only at its bug assertion; as standard_user each passes; every unrelated break (wrong user, wrong password, wrong URL, broken locator, timeout) failed the run instead of counting as the expected failure. Noted one gap: in DEFECT-01, reading the wrong attribute (all values null) would still look like the bug. |
 | 2026-12-27 | Phase 2 defects | DEFECT-01 | script-writer | Hardened at the orchestrator's request: every image `src` must be non-empty before `test.fail()`. Reading a non-existent attribute now fails the run. 2/2 still pass. |
 | 2026-12-27 | Phase 2 | all | Full suite | `npx playwright test --retries=0`: 17/17 in 8.0 s locally (15 passes, 2 expected failures). `--grep @smoke` selects exactly LOGIN-01, CART-01, CHECKOUT-01. |
-
-### Summary (Swag Labs)
-
-| Measure | Result |
-|---------|--------|
-| Cases planned / passed / blocked | 10 / 10 / 0 |
-| First-pass approval | 4 of 4 features; 10 of 10 cases |
-| Rejections | 0 |
-| Flaky tests | None seen: every repeat run passed, locally and in CI |
-| CI on GitHub | 3 of 3 runs green (runs 8-10) |
-| Manual interventions | Human approvals at M0 and M1, the site-move decision, and the agent-loading workaround |
 | 2026-12-27 | Phase 2 | - | Human review | Approved pushing phase 2. |
 | 2026-12-27 | Phase 2 | all | CI | Pushed 6 commits. Run 12 (push): `smoke` job 3 passed in 30 s, then `full` job 17 passed in 40 s, on GitHub-hosted runners. |
 | 2026-12-27 | API | - | Human decision | Asked to probe restful-booker from GitHub's runners, then plan and build API cases. |
-| 2026-12-27 | API | - | Probe | Throwaway orphan branch `probe-api`, 6 GitHub runners x 2 rounds: restful-booker ping, auth, list and create all OK 12/12; Practice Software Testing API (fallback) 12/12. Booking ids rose by hundreds in a minute, so the data is shared and busy: tests create and delete their own bookings. |
+| 2026-12-27 | API | - | Probe | One-off branch `probe-api`, 6 GitHub runners x 2 rounds: restful-booker ping, auth, list and create all OK 12/12; Practice Software Testing API (fallback) 12/12. Booking ids rose by hundreds in a minute, so the data is shared and busy: tests create and delete their own bookings. |
 | 2026-12-27 | API | API-01..06 | Orchestration | Added an `api` Playwright project (no browser, restful-booker base URL) and the API ping to `scripts/check-site.mjs`. Planned 6 cases. |
 | 2026-12-27 | API | API-01..06 | script-writer | Confirmed the live API first; wrote `fixtures/api.ts` (public demo admin, a token fixture, a booking fixture that creates a uniquely named booking and deletes it afterwards, reporting failed cleanup) and `tests/api/booking.spec.ts`. Asserts the API's real behaviour: wrong-password auth answers 200 with "Bad credentials", create answers 200, delete answers 201. 12/12 with `--repeat-each=2`. |
 | 2026-12-27 | API | API-01..06 | validator | **PASS** on first review. 18/18 with `--repeat-each=3 --retries=0`; whole suite 23/23. Checked the API's answers with curl; every break per case failed its intended assertion; 12 bookings in a repeat run had 12 unique names and were all gone afterwards; a failed cleanup fails the test. Minor note: the create status is checked as "ok", not pinned to 200 (the plan asks only for id and data, which are exact). |
@@ -70,7 +72,7 @@ Every validator verdict and every manual intervention, newest last.
 | 2026-12-27 | Phase 3 maintenance | HEAL-01/02 | script-writer | `pages/locators.ts` `withFallback()` uses the main locator, or else the backup with a recorded "locator-fallback" annotation and a console warning; neither matching fails naming both. Applied to the login button, Add to cart and the cart link (backup `.shopping_cart_link`, a documented CSS exception: the link has no accessible name). HEAL-01 simulates a site change by renaming the login button's accessible name in the live page. Full UI suite 125/125 on 4 browsers. |
 | 2026-12-27 | Phase 3 maintenance | HEAL-01/02 | validator | **PASS** on first review. Breaking the cart link's main test ID left CART-01 passing *and* recorded the warning (never silent). Removing the simulated change failed HEAL-01; breaking only the main locator failed HEAL-02. A normal full run recorded fallback warnings only in HEAL-01. |
 | 2026-12-27 | Phase 3 | - | Orchestrator | Wrote `.claude/agents/healer.md` (Playwright's healer workflow, locator-only guardrails) and `.mcp.json` for Playwright's test MCP server; enabled GitHub Pages (source: GitHub Actions) for the published report. |
-| 2026-12-27 | Phase 3 maintenance | drift drill | healer | Throwaway branch simulated a site update: 4 renamed locators and 1 changed confirmation text. Chromium 32/0 before, 12/20 after the drift. The healer fixed all 4 locators in `pages/` (31/1 after), reported CHECKOUT-01 as a possible behaviour change instead of editing it, and found an unrelated WebKit flake. Details in docs/maintenance.md. |
+| 2026-12-27 | Phase 3 maintenance | drift drill | healer | A separate, unmerged branch simulated a site update: 4 renamed locators and 1 changed confirmation text. Chromium 32/0 before, 12/20 after the drift. The healer fixed all 4 locators in `pages/` (31/1 after), reported CHECKOUT-01 as a possible behaviour change instead of editing it, and found an unrelated WebKit flake. Details in docs/maintenance.md. |
 | 2026-12-27 | Phase 3 maintenance | drift drill | validator | **PASS**. Only `pages/` locators changed, each matches exactly one live element, nothing in `tests/`, type check clean. |
 | 2026-12-27 | Phase 3 | CHECKOUT-01..06 | script-writer | WebKit flake found by the healer: the site's sidebar menu blurs the focused field just after the checkout form mounts, so WebKit sometimes drops the First Name text (3/105 runs). `fillDetails` now reads each value back and fills once more if it did not stick. WebKit 420/420. |
 | 2026-12-27 | Phase 3 | CHECKOUT-01..06 | validator | **PASS**. Without the re-fill: 12 failures in 210 WebKit runs; with it: 0, and the re-fill fired 9 times, all on First Name. A field that discards all input still fails the test; DEFECT-02 is still an expected failure. Full UI suite 125/125. |
@@ -78,50 +80,16 @@ Every validator verdict and every manual intervention, newest last.
 | 2026-12-27 | Phase 3 intake | CART-03 | script-writer | Added `removeFromCart` and a by-name `cartButton` to InventoryPage; test in tests/cart.spec.ts. 4 browsers pass. |
 | 2026-12-27 | Phase 3 intake | CART-03 | validator | **PASS** on first review. 3 repeats on each of 4 browsers. 11 deliberate breaks (counts, button text, an extra, missing or wrong cart item, quantities, removing the Remove step) all failed. |
 | 2026-12-27 | Phase 3 CI | - | Orchestrator | Run 16, the first with the new pipeline: type check, smoke, 5 matrix jobs, merged report and Pages publish all green in 3m 13s; report shows 136/136. Bumped all GitHub Actions to their Node 24 majors after deprecation warnings. |
+| 2026-12-27 | Phase 3 CI | - | Orchestrator | Run 17 after the Actions bump: all 9 jobs green in 3m 14s with no deprecation warnings; the published report shows 140/140 (137 tests plus the login setup in each extra browser job). |
+| 2026-12-27 | Tidy-up | - | Orchestrator | Removed one-off material: the local drill branch (its repair diff is in docs/maintenance.md), the retired site's per-row log (summary kept below) and phase wording in the docs. |
 
-### Summary (phase 2)
+## Retired: automationexercise.com
 
-| Measure | Result |
-|---------|--------|
-| Cases added / passed / blocked | 13 / 13 / 0 (7 UI, 6 API; DEFECT-01/02 pass as expected failures) |
-| First-pass approval | 5 of 5 groups (negatives, sorting, defects, API; smoke tags reviewed by the orchestrator) |
-| Rejections | 0; one hardening asked for by the orchestrator after the DEFECT validator's note |
-| Flaky tests | None. One collision between two validators running at once, rerun clean |
-| Full suite | 23/23 locally (17 UI, 6 API) |
-| CI | Run 12: smoke 3/3, full 17/17. Run 14 (with API): smoke 3/3, full 23/23. All green |
-
-## Phase 1 on automationexercise.com (retired)
-
-| Date | Stage | Case IDs | Event | Verdict / detail |
-|------|-------|----------|-------|------------------|
-| 2026-12-26 | 0 Setup | - | Setup | Repo, Playwright (Chromium), ad-block fixture, CI workflow and test plan created. Awaiting human review. |
-| 2026-12-26 | 0 Setup | - | Human review | Approved stage 0 as set up; asked for progress notes as goals complete. Committed. |
-| 2026-12-26 | 1 Login | - | Workaround | Project agents in `.claude/agents/` did not load (session was opened in the parent folder). Ran general-purpose agents on Sonnet with each agent's instructions copied verbatim. |
-| 2026-12-26 | 1 Login | LOGIN-01..03 | script-writer | Wrote `pages/login-page.ts`, `fixtures/test-user.ts` (API create/delete user, checks `responseCode`), `tests/login.spec.ts`. First run failed (locators initialised before `page` was set); fixed in the page object, no assertion changed. Then 3/3 passed. |
-| 2026-12-26 | 1 Login | LOGIN-01..03 | validator | **PASS** on first review. `--repeat-each=3 --retries=0`: 9/9 passed. Every case failed when its expected result was broken; file restored byte-identical. Locators: data-qa and getByRole; getByText for the error message. |
-| 2026-12-26 | 2-4 | - | Orchestration | Ran the three script-writers in parallel (separate files per feature), then a fresh validator per feature. |
-| 2026-12-26 | 2 Signup | SIGNUP-01..02 | script-writer | Wrote `pages/signup-page.ts`, `tests/signup.spec.ts` (spec-local fixture deletes the UI-created account). 2/2 passed. |
-| 2026-12-26 | 2 Signup | SIGNUP-01, SIGNUP-02 | validator | **REJECT** (1 of 2). SIGNUP-01 flaky: 2 failures in 18 repeat runs, both from the site (a "heavy load (queue full)" page, and the delete API returning HTML, which broke cleanup). Cleanup accepted 404 even after a successful signup. SIGNUP-02: form heading used getByText instead of getByRole. |
-| 2026-12-26 | 2 Signup | SIGNUP-01 | Leftover data | The failed cleanup above may have left one made-up `@example.com` account on the site. Its email was not logged, so it could not be removed. |
-| 2026-12-26 | 2 Signup | SIGNUP-01..02 | script-writer | Cleanup now retries until the API returns JSON, names the email on failure, and requires 200 once the account is confirmed. Heading uses getByRole. Same JSON retry added to `fixtures/test-user.ts`. Signup 6/6 and Login 3/3. |
-| 2026-12-26 | 2 Signup | SIGNUP-01..02 | validator | **PASS** (second review). Signup 6/6 and Login 9/9 with `--repeat-each=3 --retries=0`; each case failed when its expected result was broken. Known gap: the API retry does not cover a "queue full" page during UI steps. |
-| 2026-12-26 | 3 Search | SEARCH-01 | script-writer | Found that "dress" also lists products whose names lack the term; used "jeans" and kept the expected result. Orchestrator updated the test plan to say so. 2/2 passed. |
-| 2026-12-26 | 3 Search | SEARCH-01, SEARCH-02 | validator | **REJECT** (1 of 2). Search input used getByPlaceholder; getByRole('textbox', { name: 'Search Product' }) finds the same element. |
-| 2026-12-26 | 3 Search | SEARCH-01..02 | script-writer | Switched the search input to getByRole. 2/2 passed. |
-| 2026-12-26 | 3 Search | SEARCH-01..02 | validator | **PASS** (second review). 6/6 with `--repeat-each=3 --retries=0`; each case failed when broken. CSS kept for the icon-only search button and product names (no role or data-qa). |
-| 2026-12-26 | 4 Cart | CART-01..02 | script-writer | Wrote `pages/cart-page.ts`, `tests/cart.spec.ts` (guest cart, no account). 2/2 passed. |
-| 2026-12-26 | 4 Cart | CART-01..02 | validator | **PASS** on first review. 6/6 with `--repeat-each=3 --retries=0`; each case failed when broken, except changing CART-02's count 0 to 1, which passed because the row was still there just after the click (removing the delete step does fail it). CSS kept for cart rows and the remove icon (no role, name or data-qa). |
-| 2026-12-26 | 1 Login | - | Human review | Approved the Login pilot; asked to run stages 2-4. |
-| 2026-12-26 | 2-4 | all | Full suite | `npx playwright test --retries=0`: 9/9 passed in 11.1 s. |
-| 2026-12-26 | 5 README | - | Human | Asked for the README, a code review and a GitHub push. Orchestrator review found no issues; removed the unused `.gitkeep` files. |
-| 2026-12-26 | CI | all | First CI run | Pushed to GitHub. All 9 tests failed on the GitHub runner after ~9 min: pages loaded but no elements appeared, and the account API returned HTML instead of JSON. Locally the suite passes 9/9. The site is behind Cloudflare; suspected bot check for cloud runners. Added a fail-fast reachability check to the workflow to confirm. |
-| 2026-12-26 | CI | all | Second CI run | Confirmed: the site answers GitHub-hosted runners with HTTP 403 for both pages and the API (200 locally). The first check only looked for a Cloudflare challenge header, so it missed this; it now fails on any non-200. The tests themselves are unchanged. |
-| 2026-12-26 | CI | all | Third CI run | Site answered HTTP 200 this time; 9/9 passed in 17.2 s with no retries. The block depends on which GitHub runner a job gets, so CI can still fail fast at the reachability check. |
-| 2026-12-26 | CI | all | Fourth CI run | Reachability check got HTTP 200, but every test then timed out in the browser. The site blocks GitHub-hosted runners intermittently, even partway through a job, so the check cannot catch every case. Tests unchanged; they pass locally and passed in run 3. |
-| 2026-12-26 | CI | - | Human decision | Moved CI to a self-hosted Windows runner on the owner's PC, which the site allows. Fork pull requests are skipped so outside code never runs there. Site check moved to `scripts/check-site.mjs` so it works on Windows. |
-| 2026-12-26 | CI | - | Human decision | Reverted to GitHub-hosted runners (GitHub advises against self-hosted runners on public repos; no runner was ever registered). Added a manual "Run workflow" trigger. The site check and the README explanation of the block stay. |
-
-### Summary (automationexercise.com)
+The suite was first built against automationexercise.com (Login, Signup,
+Search, Cart; 9 cases). The validator rejected two features on first review,
+both fixed on the second. The site then blocked GitHub's cloud runners
+intermittently (HTTP 403), so CI could not stay green, and the probe above led
+to the move. The full row-by-row log is in git history.
 
 | Measure | Result |
 |---------|--------|

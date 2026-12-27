@@ -1,8 +1,8 @@
 # Test plan
 
-Site under test: https://www.saucedemo.com (Swag Labs)
-Browser: Chromium. Phase 1 covers four features with 10 cases; phase 2 adds 7 UI
-cases and 6 API cases.
+Sites under test: https://www.saucedemo.com (Swag Labs) and the practice API
+https://restful-booker.herokuapp.com. 34 cases: 26 UI, 8 API.
+UI cases run on Chromium, Firefox, WebKit and a mobile viewport (Pixel 7).
 Cases tagged `@smoke` run in CI's fast smoke job first.
 
 Status: `planned`, `pass` or `blocked` (with the reason).
@@ -46,9 +46,7 @@ live site.
 | SESSION-01 | happy | Log out from the menu | The login page shows, and opening the Products page again is refused | pass |
 | SESSION-02 | negative | Open the Products page without logging in | The login page shows the "You can only access '/inventory.html' when you are logged in." error | pass |
 
-## Phase 3: edge cases, resilience, accessibility
-
-UI cases run on Chromium, Firefox, WebKit and a mobile viewport.
+## Edge cases, resilience, accessibility, maintenance
 
 | ID | Type | Case | Expected result | Status |
 |----|------|------|-----------------|--------|
@@ -61,14 +59,14 @@ UI cases run on Chromium, Firefox, WebKit and a mobile viewport.
 | HEAL-01 | maintenance | A key element's main locator stops matching (simulated site change) | The backup locator is used, the test continues, and a "locator-fallback" warning naming the main locator is recorded | pass |
 | HEAL-02 | maintenance | Both the main and the backup locator stop matching | The step fails with a message naming both locators | pass |
 
-## Sorting (phase 2)
+## Sorting
 
 | ID | Type | Case | Expected result | Status |
 |----|------|------|-----------------|--------|
 | SORT-01 | happy | Sort products by price, low to high | Every listed price is no lower than the one before it | pass |
 | SORT-02 | happy | Sort products by name, Z to A | The product names are in reverse alphabetical order | pass |
 
-## Known defects (phase 2)
+## Known defects
 
 These assert the correct behaviour for the site's deliberately faulty users and
 are marked `test.fail()`, so they pass while the bug exists. script-writer
@@ -80,7 +78,7 @@ reported back rather than changed.
 | DEFECT-01 | negative | Log in as `problem_user` and view the products | Each product shows its own image (bug: they all show the same image) | pass (expected failure: bug present) |
 | DEFECT-02 | negative | Log in as `error_user` and complete a checkout | "Thank you for your order!" shows (bug: the order cannot be completed) | pass (expected failure: bug present) |
 
-## API: restful-booker (phase 2)
+## API: restful-booker
 
 Base URL https://restful-booker.herokuapp.com. Each test creates the booking it
 needs with unique data and deletes it afterwards. script-writer confirms each
@@ -97,7 +95,7 @@ status code and body on the live API first.
 | API-07 | contract | GET a booking the test created | Exactly the expected fields, each with the right type (dates as YYYY-MM-DD) | pass |
 | API-08 | happy | Search bookings by the test booking's unique first name | The result lists that booking's id, and only it | pass |
 
-## Smoke set (phase 2)
+## Smoke set
 
 `@smoke` tags: LOGIN-01, CART-01, CHECKOUT-01.
 

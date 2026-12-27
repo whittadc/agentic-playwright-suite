@@ -1,63 +1,48 @@
-# Playwright portfolio project
+# Agentic Playwright test suite
 
-A proof of concept: an AI-built Playwright test suite for a public demo site,
-made to show on a resume. Keep it small, clean and easy to explain.
-It is not meant to cover the whole site.
+An end-to-end and API test suite, built, checked and maintained by an AI agent
+workflow. Keep it clean and easy to explain: every case should earn its place.
 
-Site under test: https://www.saucedemo.com (Swag Labs)
-Stack: Playwright with TypeScript
+Sites under test:
+- https://www.saucedemo.com (Swag Labs), the UI
+- https://restful-booker.herokuapp.com, a public practice API (Swag Labs has none)
 
-The project first targeted automationexercise.com. That site blocks GitHub's
-cloud runners some of the time, so CI could not stay green. A probe from
-GitHub's runners found saucedemo reachable every time, so the suite moved
-there. docs/run-log.md keeps the history of both.
+Stack: Playwright with TypeScript.
 
-## Phase 1 scope (now)
-Four features, each with 2-3 cases: at least one happy path and one negative path.
-About 10-12 cases in total. Do not add more without asking (phase 2 below was asked for).
-- Login: valid user reaches Products; wrong password; locked-out user
-- Cart: add a product and see it in the cart; remove it and the cart is empty
-- Checkout: complete an order; missing first name; missing postal code
-- Session: logout returns to login; opening the shop without logging in is refused
-
-## Phase 2 (now, approved by the human)
-Commit locally only; nothing is pushed until the human has reviewed it.
-- More negative cases: LOGIN-04 empty username, LOGIN-05 empty password,
-  CHECKOUT-04 empty last name
-- Sorting: SORT-01 price low to high, SORT-02 name Z to A
-- Known defects: DEFECT-01 problem_user, DEFECT-02 error_user. These document
-  real bugs in the site's deliberately faulty users. They assert the correct
-  behaviour and are marked with Playwright's `test.fail()` and a note, so CI
-  stays green while the bug exists and turns red if the site ever fixes it.
-  This is the only allowed use of `test.fail()`.
-- Smoke: tag LOGIN-01, CART-01 and CHECKOUT-01 with `@smoke`; CI runs a fast
-  smoke job first and the full suite only if it passes.
-- API tests (approved by the human): restful-booker
-  (https://restful-booker.herokuapp.com), a public practice API, since Swag
-  Labs has none. A probe from 6 GitHub runners reached it 12/12. Specs live in
+## Coverage
+34 cases in docs/test-plan.md (26 UI, 8 API):
+- Features: Login, Cart, Checkout, Session, Sorting, each with happy and
+  negative paths.
+- Edge cases: every demo user (LOGIN-06), order maths (CHECKOUT-05), unusual
+  and long input (CHECKOUT-06).
+- Resilience and accessibility: images failing to load (NET-01), axe scans for
+  WCAG 2 A/AA (A11Y-01/02).
+- Maintenance: self-reporting fallback locators (HEAL-01/02).
+- Known defects: DEFECT-01 problem_user, DEFECT-02 error_user. They assert the
+  correct behaviour and are marked `test.fail()` with a note, so CI stays green
+  while the bug exists and turns red if the site fixes it.
+- API: auth, CRUD, a response contract and search (API-01..08). Specs live in
   tests/api/ and run in the `api` Playwright project, which starts no browser.
-  Cases API-01..06 in the test plan.
 
-## Phase 3 (now): toward what a real suite covers
-- Cross-browser: every UI test runs on Chromium, Firefox, WebKit and a mobile
-  viewport (Pixel 7). Smoke stays on Chromium; the API project runs once.
-- Session reuse: a `setup` project logs in once and saves the session; the
-  logged-in fixture starts from it. The login specs still use the real form.
-- Edge cases and more: LOGIN-06 (every demo user, data-driven), CHECKOUT-05
-  (order total maths), CHECKOUT-06 (unusual and long input), NET-01 (images
-  fail to load), A11Y-01/02 (axe scan, WCAG 2 A/AA), API-07 (response
-  contract), API-08 (search).
-- Maintenance: self-reporting fallback locators (HEAL-01/02), the healer agent
-  in .claude/agents/healer.md, and docs/maintenance.md. New manual cases enter
-  through docs/adding-tests.md and the "New test case" issue template.
-- Quality gates: `npm run typecheck` (tsc) runs in CI; CI publishes the merged
-  HTML report to GitHub Pages.
+Runs: every UI test runs on Chromium, Firefox, WebKit and a Pixel 7 viewport.
+A `setup` project logs in once and saves the session for the logged-in
+fixture; the login specs still use the real form. LOGIN-01, CART-01 and
+CHECKOUT-01 are tagged `@smoke`.
+
+CI (.github/workflows/playwright.yml): site check and type check, then the
+smoke job on Chromium, then one job per browser plus API, then one merged HTML
+report published to GitHub Pages.
+
+The suite first targeted automationexercise.com, which blocks GitHub's cloud
+runners some of the time. A probe from GitHub's runners found saucedemo and
+restful-booker reachable every time, so the suite moved; docs/run-log.md
+summarises the retired version.
 
 ## Roles and models
 - You, the main session, are the orchestrator (Opus). Plan, delegate, review
   verdicts, update the test plan and run log, and commit. Do not write test
   code or page objects yourself; send that work to script-writer.
-- script-writer and validator run on Sonnet, as set in their files.
+- script-writer, validator and healer run on Sonnet, as set in their files.
   Do not override their model when you start them.
 - Give each subagent only what it needs: the feature name, its case IDs and
   the file paths. Do not paste whole files or earlier conversation.
@@ -76,24 +61,24 @@ Commit locally only; nothing is pushed until the human has reviewed it.
   on GitHub-hosted runners, and on demand from the Actions tab
 - README.md
 
-## Stages (migration to saucedemo)
-Stop at the end of each stage marked REVIEW and wait for the human.
-M0. Setup: this file, agent rules, config, site check, test plan, run log;
-    remove the old site's specs, pages and fixtures. REVIEW
-M1. Login (pilot feature): script-writer, then validator. REVIEW
-M2. Cart
-M3. Checkout
-M4. Session
-M5. README, final run-log summary, push, and several green CI runs. REVIEW
-
-For each feature stage:
-1. Delegate the feature to script-writer.
-2. Delegate the result to validator. It starts fresh and has not seen the writer's reasoning.
-3. On REJECT, send the reasons back to script-writer. After 2 rejections,
+## Adding or changing a case
+New cases come from manual testing through the "New test case" issue template;
+docs/adding-tests.md has the full path. For each case or feature:
+1. Give it an ID and a test-plan row with a specific expected result.
+2. Delegate it to script-writer with the case IDs and file paths.
+3. Delegate the result to validator. It starts fresh and has not seen the
+   writer's reasoning.
+4. On REJECT, send the reasons back to script-writer. After 2 rejections,
    mark the case blocked in the test plan and say why.
-4. Log the verdict in docs/run-log.md.
-5. Once all cases pass or are blocked, make one commit for the stage, e.g.
-   "test(login): add LOGIN-01..03". The orchestrator commits; the subagents never do.
+5. Log every verdict in docs/run-log.md.
+6. Once all cases pass or are blocked, make one commit, e.g.
+   "test(cart): add CART-03". The orchestrator commits; subagents never do.
+Ask the human before adding a new feature area, site or dependency.
+
+## When CI fails after a site change
+Start the healer (.claude/agents/healer.md) with the failing run. It may change
+locators in pages/ only. A behaviour change is reported, not patched. Its fix
+goes to validator, then to the human. docs/maintenance.md has the details.
 
 ## Test data
 - saucedemo has no real accounts. Use its demo users (standard_user,
@@ -109,7 +94,7 @@ For each feature stage:
 
 ## Rules
 - Never weaken, skip or loosen a test to get a pass. `test.fail()` is only for
-  the known-defect cases in phase 2, each with a note naming the bug.
+  the known-defect cases (DEFECT-01/02), each with a note naming the bug.
 - No real secrets in the repo.
 - Locators: getByRole, getByLabel or getByTestId first. Playwright is set to
   read saucedemo's data-test attribute as the test ID. No brittle XPath.
@@ -122,10 +107,12 @@ For each feature stage:
   behaviour change is reported as a possible bug, not patched.
 
 ## README must include
-- What the project is and that it was built with an AI agent workflow
-  (orchestrator, script-writer, validator), with a short diagram or list
-- Why the site changed, briefly, with the probe results
+- What the project is and the agent workflow (orchestrator, script-writer,
+  validator, healer), with a short diagram
+- The maintenance layers and the drift drill result
+- How new manual cases are added, with the worked example
+- What is tested, and why these sites, with the probe results
 - How to install and run it
-- Results: cases planned, passed, blocked, first-pass approval rate,
-  rejections and why, flaky tests, and manual interventions (from docs/run-log.md)
-- What phase 2 would add
+- Results from docs/run-log.md: cases planned, passed, blocked, first-pass
+  approval, rejections and why, flaky tests, and manual interventions
+- What could come next

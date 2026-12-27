@@ -51,7 +51,7 @@ Playwright writes beside every failure.
 
 ## 3. Drift drill
 
-To show the loop working, a throwaway local branch simulated a site update.
+To show the loop working, a separate branch (never merged) simulated a site update.
 The healer was told only that CI went red after a release, and was not allowed
 to read git history.
 
@@ -93,5 +93,25 @@ What was changed (as if by the site):
   `tests/`, each new locator matches exactly one element on the live site,
   type check clean.
 
-The drill branch was never pushed; it exists only to produce this evidence.
+### The healer's repair
+
+The whole repair, as the validator reviewed it (one line in each of four page
+objects; nothing in `tests/`):
+
+```diff
+ pages/checkout-page.ts
+-    this.postalCodeInput = page.getByRole('textbox', { name: 'Postcode' });
++    this.postalCodeInput = page.getByRole('textbox', { name: 'Zip/Postal Code' });
+ pages/inventory-page.ts
+-    this.cartBadge = page.getByTestId('cart-count-badge');
++    this.cartBadge = page.getByTestId('shopping-cart-badge');
+ pages/login-page.ts
+-    this.loginButton = page.getByRole('button', { name: 'Sign in' });
++    this.loginButton = page.getByRole('button', { name: 'Login' });
+ pages/menu.ts
+-    this.logoutLink = page.getByTestId('sign-out-link');
++    this.logoutLink = page.getByRole('button', { name: 'Logout' });
+```
+
+The drill branch was not merged: its only purpose was this evidence.
 

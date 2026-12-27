@@ -76,7 +76,7 @@ suite handles that in three layers, none of them silent:
 3. **A drift drill** that shows it working. See
    [docs/maintenance.md](docs/maintenance.md).
 
-**Drift drill result.** On a throwaway branch, four locators were renamed as
+**Drift drill result.** On a separate branch, four locators were renamed as
 if the site had shipped a redesign, and one expected message was changed as a
 trap. Chromium went from 32 passing to 12 passing, 20 failing. The healer, told
 only that CI was red, fixed all four locators in `pages/` (31 passing), and
@@ -84,7 +84,8 @@ only that CI was red, fixed all four locators in `pages/` (31 passing), and
 human. It also found a real flaky test on WebKit: the site's sidebar menu
 clears keyboard focus just after the checkout form loads, so a typed first name
 was occasionally lost (3 in 105 runs). That fix went through the normal
-writer-and-validator loop: 0 failures in 420 runs after it.
+writer-and-validator loop: 0 failures in 420 runs after it. The healer's
+four-line repair is shown in [docs/maintenance.md](docs/maintenance.md#the-healers-repair).
 
 ## Adding tests from manual testing
 
@@ -140,7 +141,7 @@ session for tests that start logged in; the login tests still use the real form.
 ## Why these two sites
 
 The suite first targeted automationexercise.com, which sits behind Cloudflare
-and refused many of GitHub's cloud runners (HTTP 403). A throwaway probe loaded
+and refused many of GitHub's cloud runners (HTTP 403). A one-off probe loaded
 candidate sites twice from 6 GitHub runners:
 
 | Site | Reached from GitHub's runners |
@@ -191,11 +192,11 @@ From [docs/run-log.md](docs/run-log.md):
 | First-pass approval | 33 of 34 cases |
 | Rejections | 1: LOGIN-06 failed 5 of 8 on WebKit, because `performance_glitch_user` renders slowly after the URL changes and the longer wait covered only the URL check. Fixed and passed on the second review |
 | Flaky tests | One found and fixed: on WebKit the checkout form occasionally lost typed text (3 in 105 runs) because the site blurs the focused field as the page loads; 0 in 420 runs after the fix. Locally, Firefox occasionally timed out while several agents ran suites at once; reruns passed |
-| CI | Every run on main green since the move to Swag Labs (runs 8 onward). The first phase 3 run (16) passed type check, smoke, all 5 matrix jobs, report and publish in about 3 minutes |
+| CI | Every run on main green since the move to Swag Labs (runs 8 to 17). The full pipeline (type check, smoke, 5 parallel jobs, merged report, publish) takes about 3 minutes; the latest report shows 140 of 140 passed (137 tests plus the login setup in each extra browser job) |
 | Manual interventions | human approvals at each stage, the move to Swag Labs, and enabling GitHub Pages |
 
-**How it grew.** Phase 1: four features, ten cases. Phase 2: negative cases,
-sorting, known defects, a smoke job and the API tests. Phase 3: cross-browser,
+**How it grew.** First four features and ten cases; then negative cases,
+sorting, known defects, a smoke job and the API tests; then cross-browser,
 edge cases, accessibility, network failure, session reuse, the maintenance
 layers, the intake process, a type check and the published report. The suite
 was first built against automationexercise.com (9 cases, 2 rejections fixed);
