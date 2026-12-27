@@ -55,7 +55,8 @@ tests/      one spec per feature
 fixtures/   ad-block.ts: blocks ad and tracker hosts
             test-user.ts: creates a unique user through the site's API before a test, deletes it after
 docs/       test-plan.md and run-log.md
-.github/workflows/playwright.yml   runs the suite on every push and pull request
+.github/workflows/playwright.yml   runs the suite on every push and pull request (self-hosted runner)
+scripts/check-site.mjs             checks the site is reachable before CI runs the tests
 ```
 
 All test data is made up, and every email is unique per run. Any account a
@@ -94,11 +95,13 @@ From [docs/run-log.md](docs/run-log.md):
 The API calls now retry. A "queue full" page during a browser step can still
 cause a rare failure.
 
-**CI:** the demo site blocks GitHub-hosted runners some of the time (HTTP 403
-from Cloudflare), so CI results depend on the runner rather than the code.
-When the runner gets through, all 9 pass in about 17 s. The workflow checks
-the site first and stops early, with a clear message, if the block is
-already in place; a block that starts mid-run still shows as test timeouts.
+**CI:** the demo site blocks GitHub's own cloud runners some of the time
+(HTTP 403 from Cloudflare): only 1 of the first 4 runs there got through,
+and that one passed 9/9 in about 17 s. CI therefore runs on a self-hosted
+runner on the owner's PC, which the site allows. A check script
+(`scripts/check-site.mjs`) still runs first and stops the job with a clear
+message if the site is unreachable. Pull requests from forks never run on
+that machine.
 
 **Findings about the site**
 - Searching "dress" also lists products whose names do not contain the word, probably because search matches categories.
