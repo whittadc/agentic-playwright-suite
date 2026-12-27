@@ -60,8 +60,8 @@ reported back rather than changed.
 
 | ID | Type | Case | Expected result (correct behaviour) | Status |
 |----|------|------|-------------------------------------|--------|
-| DEFECT-01 | negative | Log in as `problem_user` and view the products | Each product shows its own image (bug: they all show the same image) | planned |
-| DEFECT-02 | negative | Log in as `error_user` and complete a checkout | "Thank you for your order!" shows (bug: the order cannot be completed) | planned |
+| DEFECT-01 | negative | Log in as `problem_user` and view the products | Each product shows its own image (bug: they all show the same image) | pass (expected failure: bug present) |
+| DEFECT-02 | negative | Log in as `error_user` and complete a checkout | "Thank you for your order!" shows (bug: the order cannot be completed) | pass (expected failure: bug present) |
 
 ## Smoke set (phase 2)
 
