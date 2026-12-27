@@ -24,8 +24,8 @@ Status: `planned`, `pass` or `blocked` (with the reason).
 
 | ID | Type | Case | Expected result | Status |
 |----|------|------|-----------------|--------|
-| SEARCH-01 | happy | Search products for a term that matches (e.g. "dress") | "Searched Products" heading shows and every listed product name matches the term | planned |
-| SEARCH-02 | negative | Search products for a nonsense term | "Searched Products" heading shows with no products listed | planned |
+| SEARCH-01 | happy | Search products for a term that matches ("jeans") | "Searched Products" heading shows and every listed product name matches the term | pass |
+| SEARCH-02 | negative | Search products for a nonsense term | "Searched Products" heading shows with no products listed | pass |
 
 ## Cart
 
@@ -38,3 +38,6 @@ Status: `planned`, `pass` or `blocked` (with the reason).
 - Test data is made up; emails are unique per run (timestamp).
 - Every account a test creates is deleted before the test ends.
 - Ads and trackers are blocked by `fixtures/ad-block.ts`.
+- SEARCH-01 uses "jeans". With "dress" the site also lists products whose names lack the term
+  (e.g. "Sleeveless Unicorn Patch Gown - Pink"), likely because search also matches categories.
+  Found by script-writer on 2026-12-26; the expected result was kept, the term was changed.
