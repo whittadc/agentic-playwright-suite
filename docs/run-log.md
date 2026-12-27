@@ -48,6 +48,9 @@ Every validator verdict and every manual intervention, newest last.
 | Manual interventions | Human approvals at M0 and M1, the site-move decision, and the agent-loading workaround |
 | 2026-12-27 | Phase 2 | - | Human review | Approved pushing phase 2. |
 | 2026-12-27 | Phase 2 | all | CI | Pushed 6 commits. Run 12 (push): `smoke` job 3 passed in 30 s, then `full` job 17 passed in 40 s, on GitHub-hosted runners. |
+| 2026-12-27 | API | - | Human decision | Asked to probe restful-booker from GitHub's runners, then plan and build API cases. |
+| 2026-12-27 | API | - | Probe | Throwaway orphan branch `probe-api`, 6 GitHub runners x 2 rounds: restful-booker ping, auth, list and create all OK 12/12; Practice Software Testing API (fallback) 12/12. Booking ids rose by hundreds in a minute, so the data is shared and busy: tests create and delete their own bookings. |
+| 2026-12-27 | API | API-01..06 | Orchestration | Added an `api` Playwright project (no browser, restful-booker base URL) and the API ping to `scripts/check-site.mjs`. Planned 6 cases. |
 
 ### Summary (phase 2)
 

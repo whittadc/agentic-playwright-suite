@@ -32,8 +32,12 @@ Commit locally only; nothing is pushed until the human has reviewed it.
   This is the only allowed use of `test.fail()`.
 - Smoke: tag LOGIN-01, CART-01 and CHECKOUT-01 with `@smoke`; CI runs a fast
   smoke job first and the full suite only if it passes.
-- Not yet: API tests (Swag Labs has none; adding a separate practice API needs
-  the human's go-ahead) and cross-browser runs.
+- API tests (approved by the human): restful-booker
+  (https://restful-booker.herokuapp.com), a public practice API, since Swag
+  Labs has none. A probe from 6 GitHub runners reached it 12/12. Specs live in
+  tests/api/ and run in the `api` Playwright project, which starts no browser.
+  Cases API-01..06 in the test plan.
+- Not yet: cross-browser runs.
 
 ## Roles and models
 - You, the main session, are the orchestrator (Opus). Plan, delegate, review
@@ -79,6 +83,10 @@ For each feature stage:
   locked_out_user) and the shared demo password shown on its login page.
   These are public demo values, not secrets; keep them in one place in fixtures/.
 - Checkout uses made-up names and postal codes.
+- restful-booker's admin user and password are public demo values printed in
+  its docs; keep them in fixtures/ too. Its data is shared by everyone and is
+  reset often, so each API test creates its own booking with unique data,
+  never relies on bookings it did not create, and deletes what it created.
 - Cart and login state live in the browser, so each test starts clean in its
   own browser context. No cleanup on the site is needed.
 

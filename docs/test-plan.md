@@ -1,7 +1,8 @@
 # Test plan
 
 Site under test: https://www.saucedemo.com (Swag Labs)
-Browser: Chromium. Phase 1 covers four features with 10 cases; phase 2 adds 7.
+Browser: Chromium. Phase 1 covers four features with 10 cases; phase 2 adds 7 UI
+cases and 6 API cases.
 Cases tagged `@smoke` run in CI's fast smoke job first.
 
 Status: `planned`, `pass` or `blocked` (with the reason).
@@ -62,6 +63,21 @@ reported back rather than changed.
 |----|------|------|-------------------------------------|--------|
 | DEFECT-01 | negative | Log in as `problem_user` and view the products | Each product shows its own image (bug: they all show the same image) | pass (expected failure: bug present) |
 | DEFECT-02 | negative | Log in as `error_user` and complete a checkout | "Thank you for your order!" shows (bug: the order cannot be completed) | pass (expected failure: bug present) |
+
+## API: restful-booker (phase 2)
+
+Base URL https://restful-booker.herokuapp.com. Each test creates the booking it
+needs with unique data and deletes it afterwards. script-writer confirms each
+status code and body on the live API first.
+
+| ID | Type | Case | Expected result | Status |
+|----|------|------|-----------------|--------|
+| API-01 | happy | POST /auth with the demo admin user | 200 with a non-empty token | planned |
+| API-02 | negative | POST /auth with a wrong password | No token; body gives the reason "Bad credentials" | planned |
+| API-03 | happy | Create a booking, then GET it by id | Create returns an id and the same data; GET returns that data | planned |
+| API-04 | happy | Update a booking with PUT and a valid token | 200 and the new data; a later GET shows it | planned |
+| API-05 | negative | Update a booking with no token | 403 Forbidden; the booking is unchanged | planned |
+| API-06 | happy | Delete a booking with a valid token | Delete succeeds; a later GET returns 404 | planned |
 
 ## Smoke set (phase 2)
 

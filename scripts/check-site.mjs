@@ -1,13 +1,15 @@
-// Checks that the site under test answers this machine before the tests run,
-// so an outage fails fast with a clear message instead of every test timing out.
-const site = 'https://www.saucedemo.com';
-const paths = ['/'];
-
-for (const path of paths) {
-  const res = await fetch(`${site}${path}`);
-  console.log(`${path} -> HTTP ${res.status}`);
-  if (res.status !== 200) {
-    console.log(`::error::${site} answered HTTP ${res.status} for ${path}, so the tests cannot run here.`);
+// CI runs this before the tests: stop early with a clear message if a site
+// under test cannot be reached from this runner.
+const checks = [
+  { url: 'https://www.saucedemo.com/', expect: 200 },
+  // restful-booker answers its health check with 201 Created.
+  { url: 'https://restful-booker.herokuapp.com/ping', expect: 201 },
+];
+for (const { url, expect } of checks) {
+  const res = await fetch(url);
+  console.log(`${url} -> HTTP ${res.status}`);
+  if (res.status !== expect) {
+    console.log(`::error::${url} answered HTTP ${res.status} (expected ${expect}), so the tests cannot run here.`);
     process.exit(1);
   }
 }
