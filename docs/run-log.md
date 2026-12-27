@@ -74,6 +74,10 @@ Every validator verdict and every manual intervention, newest last.
 | 2026-12-27 | Phase 3 maintenance | drift drill | validator | **PASS**. Only `pages/` locators changed, each matches exactly one live element, nothing in `tests/`, type check clean. |
 | 2026-12-27 | Phase 3 | CHECKOUT-01..06 | script-writer | WebKit flake found by the healer: the site's sidebar menu blurs the focused field just after the checkout form mounts, so WebKit sometimes drops the First Name text (3/105 runs). `fillDetails` now reads each value back and fills once more if it did not stick. WebKit 420/420. |
 | 2026-12-27 | Phase 3 | CHECKOUT-01..06 | validator | **PASS**. Without the re-fill: 12 failures in 210 WebKit runs; with it: 0, and the re-fill fired 9 times, all on First Name. A field that discards all input still fails the test; DEFECT-02 is still an expected failure. Full UI suite 125/125. |
+| 2026-12-27 | Phase 3 intake | CART-03 | Orchestrator | Worked example of docs/adding-tests.md: a manual case filed as GitHub issue #1 ("New test case" template), given ID CART-03 and a test-plan row. |
+| 2026-12-27 | Phase 3 intake | CART-03 | script-writer | Added `removeFromCart` and a by-name `cartButton` to InventoryPage; test in tests/cart.spec.ts. 4 browsers pass. |
+| 2026-12-27 | Phase 3 intake | CART-03 | validator | **PASS** on first review. 3 repeats on each of 4 browsers. 11 deliberate breaks (counts, button text, an extra, missing or wrong cart item, quantities, removing the Remove step) all failed. |
+| 2026-12-27 | Phase 3 CI | - | Orchestrator | Run 16, the first with the new pipeline: type check, smoke, 5 matrix jobs, merged report and Pages publish all green in 3m 13s; report shows 136/136. Bumped all GitHub Actions to their Node 24 majors after deprecation warnings. |
 
 ### Summary (phase 2)
 

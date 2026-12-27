@@ -28,6 +28,7 @@ live site.
 |----|------|------|-----------------|--------|
 | CART-01 | happy | Add a product and open the cart | The cart badge shows 1, and the cart lists that product with its name, price and quantity 1 | pass |
 | CART-02 | negative | Remove the only product from the cart | The cart has no items and the cart badge is gone | pass |
+| CART-03 | happy | Add three products on Products, then remove one there (from manual test, issue #1) | The badge shows 3, then 2, and the removed product's button reads Add to cart again; the cart lists exactly the two remaining products, each quantity 1 | pass |
 
 ## Checkout
 

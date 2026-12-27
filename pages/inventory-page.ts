@@ -26,12 +26,22 @@ export class InventoryPage {
     return this.product(name).getByTestId('inventory-item-price');
   }
 
+  // The product's one cart button, whichever way it currently reads. The image and
+  // title links also have the button role, so match on the name.
+  cartButton(name: string) {
+    return this.product(name).getByRole('button', { name: /^(Add to cart|Remove)$/ });
+  }
+
   async addToCart(name: string) {
     const main = this.product(name).getByRole('button', { name: 'Add to cart' });
     // The site's test IDs are the product name in lower case, with dashes for spaces.
     const slug = name.toLowerCase().replaceAll(' ', '-');
     const backup = this.product(name).getByTestId(`add-to-cart-${slug}`);
     await (await withFallback(main, backup, `Add to cart (${name})`)).click();
+  }
+
+  async removeFromCart(name: string) {
+    await this.product(name).getByRole('button', { name: 'Remove' }).click();
   }
 
   async sortBy(option: 'Price (low to high)' | 'Name (Z to A)') {

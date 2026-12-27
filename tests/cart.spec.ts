@@ -35,4 +35,29 @@ test.describe('Cart', () => {
     await expect(cartPage.items).toHaveCount(0);
     await expect(inventoryPage.cartBadge).toBeHidden();
   });
+
+  test('CART-03: removing one of three products on Products leaves the other two', async ({ page }) => {
+    const inventoryPage = new InventoryPage(page);
+    const cartPage = new CartPage(page);
+    const removed = 'Sauce Labs Bike Light';
+    const kept = [product, 'Sauce Labs Bolt T-Shirt'];
+
+    for (const name of [product, removed, 'Sauce Labs Bolt T-Shirt']) {
+      await inventoryPage.addToCart(name);
+    }
+    await expect(inventoryPage.cartBadge).toHaveText('3');
+
+    await inventoryPage.removeFromCart(removed);
+
+    await expect(inventoryPage.cartBadge).toHaveText('2');
+    await expect(inventoryPage.cartButton(removed)).toHaveText('Add to cart');
+    await inventoryPage.openCart();
+
+    await expect(page).toHaveURL('/cart.html');
+    // An array matches the whole list, so an extra or missing item fails here.
+    await expect(cartPage.items.getByTestId('inventory-item-name')).toHaveText(kept);
+    for (const name of kept) {
+      await expect(cartPage.itemQuantity(name)).toHaveText('1');
+    }
+  });
 });
