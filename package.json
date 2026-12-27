@@ -1,7 +1,7 @@
 {
   "name": "playwright-portfolio",
   "version": "1.0.0",
-  "description": "AI-built Playwright test suite for automationexercise.com",
+  "description": "AI-built Playwright test suite for saucedemo.com",
   "scripts": {
     "test": "playwright test",
     "test:headed": "playwright test --headed",

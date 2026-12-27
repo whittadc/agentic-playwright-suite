@@ -16,8 +16,7 @@ jobs:
         with:
           node-version: lts/*
           cache: npm
-      # The demo site sits behind Cloudflare and sometimes answers GitHub-hosted
-      # runners with HTTP 403. Stop early with a clear message when it does.
+      # Stop early with a clear message if the site under test is unreachable.
       - name: Check the site is reachable from this runner
         run: node scripts/check-site.mjs
       - name: Install dependencies

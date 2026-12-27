@@ -4,21 +4,26 @@ A proof of concept: an AI-built Playwright test suite for a public demo site,
 made to show on a resume. Keep it small, clean and easy to explain.
 It is not meant to cover the whole site.
 
-Site under test: https://automationexercise.com
+Site under test: https://www.saucedemo.com (Swag Labs)
 Stack: Playwright with TypeScript
+
+The project first targeted automationexercise.com. That site blocks GitHub's
+cloud runners some of the time, so CI could not stay green. A probe from
+GitHub's runners found saucedemo reachable every time, so the suite moved
+there. docs/run-log.md keeps the history of both.
 
 ## Phase 1 scope (now)
 Four features, each with 2-3 cases: at least one happy path and one negative path.
 About 10-12 cases in total. Do not add more without asking.
-- Login: valid login; wrong password; unregistered email
-- Signup: new user registers; email already registered
-- Product search: matching term shows results; nonsense term shows no products
+- Login: valid user reaches Products; wrong password; locked-out user
 - Cart: add a product and see it in the cart; remove it and the cart is empty
+- Checkout: complete an order; missing first name; missing postal code
+- Session: logout returns to login; opening the shop without logging in is refused
 
 ## Phase 2 (not now: do not start these)
-Smoke tag with one smoke job in CI, field validation, integration flows
-(e.g. signup to checkout), API tests against the site's API list,
-cross-browser runs and reporting.
+Smoke tag with one smoke job in CI, product sorting, saucedemo's deliberately
+faulty users (problem_user, error_user), cross-browser runs and reporting.
+saucedemo has no API, so API tests would need a separate practice API.
 
 ## Roles and models
 - You, the main session, are the orchestrator (Opus). Plan, delegate, review
@@ -34,19 +39,21 @@ cross-browser runs and reporting.
 - docs/run-log.md: every validator verdict and every time the human stepped in
 - pages/: page objects (locators and actions)
 - tests/: specs, one file per feature
-- fixtures/: shared fixtures (ad blocking, test user setup and cleanup)
-- .github/workflows/playwright.yml: runs the suite on each push and pull request
+- fixtures/: shared fixtures (e.g. a page that is already logged in)
+- scripts/check-site.mjs: CI checks the site is reachable before the tests
+- .github/workflows/playwright.yml: runs the suite on each push and pull request,
+  on GitHub-hosted runners, and on demand from the Actions tab
 - README.md
 
-## Stages
+## Stages (migration to saucedemo)
 Stop at the end of each stage marked REVIEW and wait for the human.
-0. Setup: git init, npm init playwright (Chromium only), .gitignore,
-   the ad-blocking fixture, CI workflow, and docs/test-plan.md. REVIEW
-1. Login (pilot feature): script-writer, then validator. REVIEW
-2. Signup
-3. Product search
-4. Cart
-5. README and final run-log summary. REVIEW
+M0. Setup: this file, agent rules, config, site check, test plan, run log;
+    remove the old site's specs, pages and fixtures. REVIEW
+M1. Login (pilot feature): script-writer, then validator. REVIEW
+M2. Cart
+M3. Checkout
+M4. Session
+M5. README, final run-log summary, push, and several green CI runs. REVIEW
 
 For each feature stage:
 1. Delegate the feature to script-writer.
@@ -58,19 +65,24 @@ For each feature stage:
    "test(login): add LOGIN-01..03". The orchestrator commits; the subagents never do.
 
 ## Test data
-- Use made-up data only. Emails must be unique per run (e.g. a timestamp).
-- Any account a test creates must be deleted by the end of that test.
-- Login tests get their user from a fixture that creates the account before
-  the test and deletes it after (the site's API or its Delete Account page).
+- saucedemo has no real accounts. Use its demo users (standard_user,
+  locked_out_user) and the shared demo password shown on its login page.
+  These are public demo values, not secrets; keep them in one place in fixtures/.
+- Checkout uses made-up names and postal codes.
+- Cart and login state live in the browser, so each test starts clean in its
+  own browser context. No cleanup on the site is needed.
 
 ## Rules
 - Never weaken, skip or loosen a test to get a pass.
-- No secrets in the repo.
+- No real secrets in the repo.
+- Locators: getByRole, getByLabel or getByTestId first. Playwright is set to
+  read saucedemo's data-test attribute as the test ID. No brittle XPath.
 - Keep it simple: no extra frameworks, reporters or abstractions in phase 1.
 
 ## README must include
 - What the project is and that it was built with an AI agent workflow
   (orchestrator, script-writer, validator), with a short diagram or list
+- Why the site changed, briefly, with the probe results
 - How to install and run it
 - Results: cases planned, passed, blocked, first-pass approval rate,
   rejections and why, flaky tests, and manual interventions (from docs/run-log.md)

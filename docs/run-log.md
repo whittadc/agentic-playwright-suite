@@ -2,6 +2,16 @@
 
 Every validator verdict and every manual intervention, newest last.
 
+## Migration to saucedemo.com (current)
+
+| Date | Stage | Case IDs | Event | Verdict / detail |
+|------|-------|----------|-------|------------------|
+| 2026-12-26 | Probe | - | Site probe | Throwaway workflow on 6 GitHub-hosted runners, each loading every candidate twice in Chromium: saucedemo 12/12, demoqa 12/12, automationintesting.online 12/12, practicesoftwaretesting.com UI 0/12 (Cloudflare challenge), automationexercise 8/12. Probe run and branch deleted afterwards. |
+| 2026-12-26 | Probe | - | Human decision | Move the suite to saucedemo.com. Features: Login, Cart, Checkout, Session (Checkout and Session replace Signup and Search, which saucedemo lacks). |
+| 2026-12-26 | M0 Setup | - | Setup | Updated CLAUDE.md, agent rules (getByTestId on `data-test`, no account cleanup), config (baseURL, `testIdAttribute`), site check and test plan (10 cases). Removed the old site's specs, pages and fixtures. Awaiting human review. |
+
+## Phase 1 on automationexercise.com (retired)
+
 | Date | Stage | Case IDs | Event | Verdict / detail |
 |------|-------|----------|-------|------------------|
 | 2026-12-26 | 0 Setup | - | Setup | Repo, Playwright (Chromium), ad-block fixture, CI workflow and test plan created. Awaiting human review. |
@@ -31,7 +41,7 @@ Every validator verdict and every manual intervention, newest last.
 | 2026-12-26 | CI | - | Human decision | Moved CI to a self-hosted Windows runner on the owner's PC, which the site allows. Fork pull requests are skipped so outside code never runs there. Site check moved to `scripts/check-site.mjs` so it works on Windows. |
 | 2026-12-26 | CI | - | Human decision | Reverted to GitHub-hosted runners (GitHub advises against self-hosted runners on public repos; no runner was ever registered). Added a manual "Run workflow" trigger. The site check and the README explanation of the block stay. |
 
-## Summary (phase 1)
+### Summary (automationexercise.com)
 
 | Measure | Result |
 |---------|--------|
