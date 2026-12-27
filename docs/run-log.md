@@ -21,6 +21,19 @@ Every validator verdict and every manual intervention, newest last.
 | 2026-12-26 | M3 Checkout | CHECKOUT-01..03 | validator | **PASS** on first review. 9/9 with `--repeat-each=3 --retries=0`; every assertion failed when broken, and filling the missing field made each negative case fail. |
 | 2026-12-26 | M4 Session | SESSION-01..02 | script-writer | Wrote `pages/menu.ts`, `tests/session.spec.ts` (SESSION-02 uses plain Playwright `test`, never logs in). Message matches the live site. 2/2 passed in 2.0 s. |
 | 2026-12-26 | M4 Session | SESSION-01..02 | validator | **PASS** on first review. 6/6 with `--repeat-each=3 --retries=0`; each assertion failed when broken, and removing the logout step failed SESSION-01. One inverted check (Login button visible to hidden) sometimes still passed, because the URL changes before the form renders; the real assertion was shown not to be hollow. |
+| 2026-12-26 | M2-M4 | all | Full suite | `npx playwright test --retries=0`: 10/10 in 2.6 s locally. |
+| 2026-12-27 | M5 | all | CI | Pushed M0-M4. GitHub Actions runs 8 (push), 9 and 10 (manual "Run workflow") all green on GitHub-hosted runners. README rewritten for Swag Labs with the probe results. |
+
+### Summary (Swag Labs)
+
+| Measure | Result |
+|---------|--------|
+| Cases planned / passed / blocked | 10 / 10 / 0 |
+| First-pass approval | 4 of 4 features; 10 of 10 cases |
+| Rejections | 0 |
+| Flaky tests | None seen: every repeat run passed, locally and in CI |
+| CI on GitHub | 3 of 3 runs green (runs 8-10) |
+| Manual interventions | Human approvals at M0 and M1, the site-move decision, and the agent-loading workaround |
 
 ## Phase 1 on automationexercise.com (retired)
 
