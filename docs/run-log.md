@@ -65,6 +65,8 @@ Every validator verdict and every manual intervention, newest last.
 | 2026-12-27 | Phase 3 resilience, a11y | NET-01, A11Y-01/02 | validator | **PASS** on first review. Chromium 3 repeats clean. Removing the route failed NET-01 ("no image request was blocked"); injecting an `<img>` without alt and an unnamed button failed both scans with `image-alt (critical)` and `button-name (critical)`. Firefox a11y timed out once while two validators shared the machine; three reruns passed. |
 | 2026-12-27 | Phase 3 edge | LOGIN-06, CHECKOUT-05/06 | script-writer | Data-driven login over all six demo users; order maths in cents; unusual and 100-character input. 73/73 on 4 browsers. |
 | 2026-12-27 | Phase 3 edge | LOGIN-06, CHECKOUT-05/06 | validator | **REJECT** (LOGIN-06 only). performance_glitch_user failed 5/8 on WebKit: the 15 s wait was on the URL check, but the page renders after the URL changes, so the title check timed out. CHECKOUT-05/06 PASS (maths read from the page; hard-coded or wrong relations failed). Sent back to script-writer. |
+| 2026-12-27 | Phase 3 edge | LOGIN-06 | script-writer | Applied the 15 s explicit timeout to both the URL and title checks, for performance_glitch_user only. WebKit 8/8. |
+| 2026-12-27 | Phase 3 edge | LOGIN-06 | validator | **PASS** on second review. WebKit 8 repeats 49/49; all 4 browsers x2 89/89. Flipping each user's outcome failed exactly that user's test; failure messages showed 15000 ms only for the slow user. |
 
 ### Summary (phase 2)
 

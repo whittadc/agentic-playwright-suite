@@ -3,6 +3,16 @@ import { expect, test } from '@playwright/test';
 import { demoPassword, users } from '../fixtures/users';
 import { LoginPage } from '../pages/login-page';
 
+// LOGIN-06: every demo user and whether the site lets them in.
+const demoUsers = [
+  { username: users.standard, lockedOut: false },
+  { username: users.problem, lockedOut: false },
+  { username: users.performanceGlitch, lockedOut: false },
+  { username: users.error, lockedOut: false },
+  { username: users.visual, lockedOut: false },
+  { username: users.lockedOut, lockedOut: true },
+];
+
 test.describe('Login', () => {
   let loginPage: LoginPage;
 
@@ -52,4 +62,23 @@ test.describe('Login', () => {
     await expect(page).toHaveURL('/');
     await expect(loginPage.loginButton).toBeVisible();
   });
+
+  for (const { username, lockedOut } of demoUsers) {
+    const outcome = lockedOut ? 'sees the locked-out error' : 'reaches Products';
+
+    test(`LOGIN-06: ${username} ${outcome}`, async ({ page }) => {
+      await loginPage.login(username, demoPassword);
+
+      if (lockedOut) {
+        await expect(loginPage.errorMessage).toContainText('Sorry, this user has been locked out.');
+        await expect(page).toHaveURL('/');
+      } else {
+        // performance_glitch_user is deliberately slow: the address and then the page can each
+        // take longer than the default 5 seconds, so that user gets more time for both.
+        const timeout = username === users.performanceGlitch ? 15_000 : undefined;
+        await expect(page).toHaveURL('/inventory.html', { timeout });
+        await expect(page.getByTestId('title')).toHaveText('Products', { timeout });
+      }
+    });
+  }
 });

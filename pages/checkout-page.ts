@@ -8,6 +8,10 @@ export class CheckoutPage {
   readonly finishButton: Locator;
   readonly errorMessage: Locator;
   readonly completeMessage: Locator;
+  readonly itemPrices: Locator;
+  readonly itemTotal: Locator;
+  readonly tax: Locator;
+  readonly total: Locator;
 
   constructor(page: Page) {
     this.firstNameInput = page.getByRole('textbox', { name: 'First Name' });
@@ -17,6 +21,11 @@ export class CheckoutPage {
     this.finishButton = page.getByRole('button', { name: 'Finish' });
     this.errorMessage = page.getByTestId('error');
     this.completeMessage = page.getByTestId('complete-header');
+    // Order overview.
+    this.itemPrices = page.getByTestId('inventory-item-price');
+    this.itemTotal = page.getByTestId('subtotal-label');
+    this.tax = page.getByTestId('tax-label');
+    this.total = page.getByTestId('total-label');
   }
 
   // Fields left out of `details` stay empty.

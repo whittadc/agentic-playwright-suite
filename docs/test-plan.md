@@ -51,9 +51,9 @@ UI cases run on Chromium, Firefox, WebKit and a mobile viewport.
 
 | ID | Type | Case | Expected result | Status |
 |----|------|------|-----------------|--------|
-| LOGIN-06 | data-driven | Log in as each demo user (standard, problem, performance_glitch, error, visual, locked_out) | The five working users reach Products; locked_out_user sees the locked-out error | planned |
-| CHECKOUT-05 | edge | Check out three products and read the overview | Item total equals the sum of the three prices; total equals item total plus tax, to the cent | planned |
-| CHECKOUT-06 | edge | Continue checkout with unusual input: accents, apostrophes, hyphens and 100-character names | The form accepts it and the overview opens | planned |
+| LOGIN-06 | data-driven | Log in as each demo user (standard, problem, performance_glitch, error, visual, locked_out) | The five working users reach Products; locked_out_user sees the locked-out error | pass |
+| CHECKOUT-05 | edge | Check out three products and read the overview | Item total equals the sum of the three prices; total equals item total plus tax, to the cent | pass |
+| CHECKOUT-06 | edge | Continue checkout with unusual input: accents, apostrophes, hyphens and 100-character names | The form accepts it and the overview opens | pass |
 | NET-01 | resilience | Load Products while every product image request fails | All products are still listed with names and prices, and one can be added to the cart | pass |
 | A11Y-01 | accessibility | Scan the login page with axe (WCAG 2 A and AA rules) | No critical or serious violations | pass |
 | A11Y-02 | accessibility | Scan the Products page with axe (WCAG 2 A and AA rules) | No critical or serious violations | pass |
