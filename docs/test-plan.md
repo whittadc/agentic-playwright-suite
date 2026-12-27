@@ -45,6 +45,21 @@ live site.
 | SESSION-01 | happy | Log out from the menu | The login page shows, and opening the Products page again is refused | pass |
 | SESSION-02 | negative | Open the Products page without logging in | The login page shows the "You can only access '/inventory.html' when you are logged in." error | pass |
 
+## Phase 3: edge cases, resilience, accessibility
+
+UI cases run on Chromium, Firefox, WebKit and a mobile viewport.
+
+| ID | Type | Case | Expected result | Status |
+|----|------|------|-----------------|--------|
+| LOGIN-06 | data-driven | Log in as each demo user (standard, problem, performance_glitch, error, visual, locked_out) | The five working users reach Products; locked_out_user sees the locked-out error | planned |
+| CHECKOUT-05 | edge | Check out three products and read the overview | Item total equals the sum of the three prices; total equals item total plus tax, to the cent | planned |
+| CHECKOUT-06 | edge | Continue checkout with unusual input: accents, apostrophes, hyphens and 100-character names | The form accepts it and the overview opens | planned |
+| NET-01 | resilience | Load Products while every product image request fails | All products are still listed with names and prices, and one can be added to the cart | planned |
+| A11Y-01 | accessibility | Scan the login page with axe (WCAG 2 A and AA rules) | No critical or serious violations | planned |
+| A11Y-02 | accessibility | Scan the Products page with axe (WCAG 2 A and AA rules) | No critical or serious violations | planned |
+| HEAL-01 | maintenance | A key element's main locator stops matching (simulated site change) | The backup locator is used, the test continues, and a "locator-fallback" warning naming the main locator is recorded | planned |
+| HEAL-02 | maintenance | Both the main and the backup locator stop matching | The step fails with a message naming both locators | planned |
+
 ## Sorting (phase 2)
 
 | ID | Type | Case | Expected result | Status |
@@ -78,6 +93,8 @@ status code and body on the live API first.
 | API-04 | happy | Update a booking with PUT and a valid token | 200 and the new data; a later GET shows it | pass |
 | API-05 | negative | Update a booking with no token | 403 Forbidden; the booking is unchanged | pass |
 | API-06 | happy | Delete a booking with a valid token | Delete succeeds; a later GET returns 404 | pass |
+| API-07 | contract | GET a booking the test created | Exactly the expected fields, each with the right type (dates as YYYY-MM-DD) | pass |
+| API-08 | happy | Search bookings by the test booking's unique first name | The result lists that booking's id, and only it | pass |
 
 ## Smoke set (phase 2)
 

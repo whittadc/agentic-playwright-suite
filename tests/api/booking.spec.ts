@@ -59,3 +59,29 @@ test('API-06: a booking can be deleted with a token', async ({ request, booking,
   const after = await request.get(`/booking/${booking.id}`);
   expect(after.status()).toBe(404);
 });
+
+test('API-07: a booking has exactly the expected fields and types', async ({ request, booking }) => {
+  const response = await request.get(`/booking/${booking.id}`);
+
+  expect(response.status()).toBe(200);
+  const isoDate = expect.stringMatching(/^\d{4}-\d{2}-\d{2}$/);
+  // toEqual also fails on any field that is not listed here.
+  expect(await response.json()).toEqual({
+    firstname: expect.any(String),
+    lastname: expect.any(String),
+    totalprice: expect.any(Number),
+    depositpaid: expect.any(Boolean),
+    bookingdates: { checkin: isoDate, checkout: isoDate },
+    additionalneeds: expect.any(String),
+  });
+});
+
+test('API-08: a booking can be found by first name', async ({ request, booking }) => {
+  const response = await request.get('/booking', {
+    params: { firstname: booking.data.firstname },
+  });
+
+  expect(response.status()).toBe(200);
+  // The first name is unique, so the search returns this booking and no other.
+  expect(await response.json()).toEqual([{ bookingid: booking.id }]);
+});

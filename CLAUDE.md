@@ -37,7 +37,21 @@ Commit locally only; nothing is pushed until the human has reviewed it.
   Labs has none. A probe from 6 GitHub runners reached it 12/12. Specs live in
   tests/api/ and run in the `api` Playwright project, which starts no browser.
   Cases API-01..06 in the test plan.
-- Not yet: cross-browser runs.
+
+## Phase 3 (now): toward what a real suite covers
+- Cross-browser: every UI test runs on Chromium, Firefox, WebKit and a mobile
+  viewport (Pixel 7). Smoke stays on Chromium; the API project runs once.
+- Session reuse: a `setup` project logs in once and saves the session; the
+  logged-in fixture starts from it. The login specs still use the real form.
+- Edge cases and more: LOGIN-06 (every demo user, data-driven), CHECKOUT-05
+  (order total maths), CHECKOUT-06 (unusual and long input), NET-01 (images
+  fail to load), A11Y-01/02 (axe scan, WCAG 2 A/AA), API-07 (response
+  contract), API-08 (search).
+- Maintenance: self-reporting fallback locators (HEAL-01/02), the healer agent
+  in .claude/agents/healer.md, and docs/maintenance.md. New manual cases enter
+  through docs/adding-tests.md and the "New test case" issue template.
+- Quality gates: `npm run typecheck` (tsc) runs in CI; CI publishes the merged
+  HTML report to GitHub Pages.
 
 ## Roles and models
 - You, the main session, are the orchestrator (Opus). Plan, delegate, review
@@ -96,7 +110,13 @@ For each feature stage:
 - No real secrets in the repo.
 - Locators: getByRole, getByLabel or getByTestId first. Playwright is set to
   read saucedemo's data-test attribute as the test ID. No brittle XPath.
-- Keep it simple: no extra frameworks, reporters or abstractions in phase 1.
+- Keep it simple: no extra frameworks or abstractions. Allowed additions:
+  TypeScript (type check only) and @axe-core/playwright (accessibility scans).
+- Fallback locators: only through the helper in pages/locators.ts, which must
+  record a visible "locator-fallback" warning whenever the backup is used.
+  Never add silent fallbacks.
+- The healer agent may change locators only, never expected results; a
+  behaviour change is reported as a possible bug, not patched.
 
 ## README must include
 - What the project is and that it was built with an AI agent workflow
